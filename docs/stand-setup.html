@@ -99,7 +99,7 @@ a{color:var(--accent)}
       <tr><td>Raspberry Pi Active Cooler</td><td>Keeps the Pi cool over hours of running</td></tr>
       <tr><td>microSD card, 16–64&nbsp;GB</td><td>From a known brand and rated A1 or A2, for reliable operating-system use. Raspberry Pi OS with desktop takes about 6&nbsp;GB and the GW Piano site under 100&nbsp;MB, so 16&nbsp;GB leaves room for updates. Pi OS is installed on it for free with Raspberry Pi Imager, so a card with Pi OS pre-installed is not needed.</td></tr>
       <tr><td>Touch screen, about 7" (e.g. Raspberry Pi Touch Display 2)</td><td>Mode, example and detection controls; connects to the Pi by ribbon cable and is powered by the Pi</td></tr>
-      <tr><td>Desktop case and stand for the Pi 5 and touch screen</td><td>Metal case that holds the Pi on the back of the touch screen and stands on the table with an adjustable tilt; deep enough (HAT-height) to fit the active cooler, with ventilation slots</td></tr>
+      <tr><td>Desktop case and stand for the Pi 5 and touch screen (e.g. SmartiPi Touch Pro 3)</td><td>Holds the Pi on the back of the touch screen in landscape and stands on the table with an adjustable tilt; deep enough to fit the active cooler, with ventilation</td></tr>
       <tr><td>HDMI monitor or TV</td><td>Live timeseries, spectrogram and histogram screen</td></tr>
       <tr><td>Raspberry Pi micro-HDMI to HDMI cable, 2&nbsp;m</td><td>Pi to monitor, with reach to a screen beside the keyboard</td></tr>
       <tr><td>Keyboard X-stand</td><td>Holds the keyboard at standing height</td></tr>
@@ -149,50 +149,79 @@ python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install .
 gw-piano --output dist</code></pre>
 
   <h3>2. Prepare the Pi</h3>
-  <p class="note">The kiosk pages have been tested in a desktop browser but not yet on a Pi with a MIDI keyboard, so check the sound and screens on the real stand well before the first event.</p>
-  <p>None of this needs soldering or special tools; a small cross-head screwdriver is enough. The official <a href="https://www.raspberrypi.com/documentation/computers/getting-started.html">Raspberry Pi getting started guide</a> has photos of each part.</p>
+  <p class="note">The stand has been set up and run on a Pi 5 with both screens. The MIDI keyboard, USB audio interface and speakers have not yet been tested on it, so check them on the real stand well before the first event.</p>
+  <p>None of this needs soldering or special tools; a small cross-head screwdriver is enough. The official <a href="https://www.raspberrypi.com/documentation/computers/getting-started.html">Raspberry Pi getting started guide</a> has photos of each part. Keep the Pi unplugged whenever you connect or disconnect anything inside it, and hold the board by its edges.</p>
 
   <h4>a. Write the operating system to the microSD card</h4>
   <ol>
     <li>On the laptop, install <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a> (Windows, macOS and Linux) and put the microSD card in the laptop's card reader.</li>
-    <li>In Imager choose <b>Raspberry Pi 5</b> as the device, <b>Raspberry Pi OS (64-bit)</b> (the version with desktop) as the OS, and the microSD card as the storage.</li>
-    <li>When Imager offers to customise settings, set the hostname to <code>gwpiano</code>, create the user <code>gwpiano</code> with a password the stand team can share, enter the Wi-Fi name and password, and on the Services tab turn on <b>SSH</b> with password authentication. Then write the card. Imager's own walk-through, with screenshots, is in <a href="https://www.raspberrypi.com/documentation/computers/getting-started.html#imager-install">Install using Imager</a>.</li>
+    <li>In Imager choose <b>Raspberry Pi 5</b> as the device, <b>Raspberry Pi OS (64-bit)</b> (the version with desktop) as the OS, and the microSD card as the storage. Check the storage size matches the card: everything on it is erased.</li>
+    <li>When Imager offers to customise settings:
+      <ul>
+        <li>Set the hostname to <code>gwpiano</code>, and create the user <code>gwpiano</code> with a new password the stand team can share. Don't use a personal account or a password used elsewhere.</li>
+        <li>Enter a Wi-Fi network that needs only a name and password, such as a phone hotspot (on an iPhone, turn on <b>Maximize Compatibility</b>). Networks that need a username, such as eduroam, or a sign-in web page, such as most guest networks, won't work, and personal login details shouldn't be stored on a shared Pi. Leave <b>Hidden SSID</b> unticked unless the network hides its name.</li>
+        <li>On the Services tab, turn on <b>SSH</b> with password authentication if you want to set the Pi up from the laptop. It's optional: a USB stick and keyboard work instead (see below).</li>
+        <li>Leave <b>Raspberry Pi Connect</b> off; the stand works offline.</li>
+      </ul>
+      Then write the card and let Imager finish verifying it. Imager's own walk-through, with screenshots, is in <a href="https://www.raspberrypi.com/documentation/computers/getting-started.html#imager-install">Install using Imager</a>.</li>
   </ol>
 
   <h4>b. Fit the Active Cooler</h4>
-  <p>Do this before the Pi goes in its case, with the Pi unplugged.</p>
+  <p>Do this before the Pi goes in its case, with the Pi unplugged. Fit it carefully the first time: taking the cooler off again damages its push-pins and thermal pads.</p>
   <ol>
-    <li>The cooler comes with its thermal pads already stuck on. Peel the protective film off the pads.</li>
-    <li>Line the cooler's two sprung push-pins up with the two mounting holes next to the processor, so the fan sits over the large silver chip, and press both pins down until they click.</li>
+    <li>Remove the small plastic cover from the Pi's <b>FAN</b> socket, if it has one.</li>
+    <li>Peel the protective film off the thermal pads on the underside of the cooler.</li>
+    <li>Line both sprung push-pins up with the two mounting holes next to the processor, so the fan sits over the large silver chip. Hold the board by its edges with space underneath, because the pins need to pass through the board, and press both pins evenly until they click.</li>
     <li>Plug the cooler's small cable into the four-pin socket marked <b>FAN</b>, near the top edge of the board. It only fits one way round.</li>
   </ol>
   <p>The <a href="https://pip.raspberrypi.com/documents/RP-008188-DS-active-cooler-product-brief.pdf">Active Cooler product brief</a> (PDF) shows it fitted, and the <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#raspberry-pi-5-fans">Raspberry Pi 5 fans</a> section of the hardware documentation shows where the fan socket is. The Pi controls the fan by itself; it does not need setting up.</p>
 
-  <h4>c. Put the Pi and touch screen in their case</h4>
+  <h4>c. Test the Pi with the monitor</h4>
+  <p>Check the Pi works before adding the touch screen, so any fault is easier to find.</p>
   <ol>
-    <li>Connect the ribbon cable that came with the touch screen: the narrow end goes into the Pi 5 port marked <b>CAM/DISP 0</b> or <b>1</b>, the wide end into the screen. Each connector has a small latch: lift it, push the cable in squarely with the metal contacts facing the right way, and press the latch down.</li>
-    <li>Connect the screen's two-wire power lead to the Pi's GPIO pins: red to a 5&nbsp;V pin (pin 2 or 4) and black to a ground pin (pin 6).</li>
-    <li>Screw the Pi onto the back of the screen with the fixings supplied with the screen, then close the case around them following the case's own instructions.</li>
-  </ol>
-  <p>The <a href="https://www.raspberrypi.com/documentation/accessories/touch-display-2.html#connect-to-raspberry-pi">Touch Display 2 documentation</a> has photos of the ribbon and power connections.</p>
-
-  <h4>d. Plug everything in and start it</h4>
-  <ol>
-    <li>Put the microSD card in the slot on the underside of the Pi.</li>
-    <li>Connect the larger screen (any HDMI monitor or TV) with the micro-HDMI cable to the port marked <b>HDMI0</b>, next to the USB-C power socket.</li>
-    <li>Plug the keyboard and the USB audio interface into the USB ports, and the speakers into the audio interface.</li>
-    <li>Plug in the power supply last. The first start takes a few minutes while the Pi sets itself up; the desktop then appears on both screens.</li>
+    <li>Put the microSD card in the slot on the underside of the Pi, metal contacts facing the board. It is a push fit with no click, and sticks out about 2&nbsp;mm, which is normal.</li>
+    <li>Connect any HDMI monitor or TV with the micro-HDMI cable to the port marked <b>HDMI0</b>, next to the USB-C power socket. The micro-HDMI plug is stiff: push it all the way in. If the monitor says "no signal", the plug is usually not fully seated.</li>
+    <li>Switch the monitor on, then plug in the power supply last. The green light flickers while the Pi reads the card. The first start takes a few minutes and may restart once, then the desktop appears.</li>
+    <li>Shut down from the desktop menu, wait for the light to turn red, then unplug.</li>
   </ol>
 
-  <h4>e. First-time settings</h4>
+  <h4>d. Connect the touch screen</h4>
+  <p>Follow the photos in the <a href="https://www.raspberrypi.com/documentation/accessories/touch-display-2.html#connect-to-a-5-inch-or-7-inch-touch-display-2">Touch Display 2 documentation</a> (the <b>Raspberry Pi B+ and later</b> tab). Read your case's instructions first: some cases go between the screen and the Pi, so the cables must be connected through the case (see e).</p>
   <ol>
+    <li>Use the ribbon cable with one wide and one narrow end (for a Pi 5). If the case comes with its own ribbon for the Pi 5, use that one.</li>
+    <li><b>Screen end (wide):</b> slide the connector's clip outwards from both sides, insert the ribbon straight with its metal contacts <b>facing up, away from the screen</b>, and slide the clip back. A thin, even strip of contacts may stay visible.</li>
+    <li><b>Pi end (narrow):</b> into either <b>CAM/DISP</b> socket. Lift the clip gently upwards at both ends, insert the ribbon straight down with its metal contacts <b>facing the USB and Ethernet ports</b>, and press the clip down. The cooler makes this socket fiddly to reach; don't remove the cooler. Go by the metal contacts, not the printing on the ribbon.</li>
+    <li><b>Power cable:</b> plug the small end into <b>J1</b> on the screen. Hold the Pi with its USB and Ethernet ports facing down; put the three-pin plug on the right-hand column of the GPIO pins, at the top: <b>red on the top pin (pin 2)</b> and <b>black on the third (pin 6)</b>. A wrong connection can damage the screen, so check it twice.</li>
+    <li>Power up with the monitor still connected. The touch screen can take up to a minute to show a picture. If it stays blank, unplug and reseat the ribbon at the Pi end.</li>
+  </ol>
+
+  <h4>e. Put the Pi and touch screen in their case</h4>
+  <p>Follow the case's own instructions. Test the screens again before fitting the back cover, and once more afterwards, because closing the case can nudge the ribbon; if the touch screen goes blank, reseat the ribbon. For the <b>SmartiPi Touch Pro 3</b>:</p>
+  <ul>
+    <li>Fit the side button (actuator and spring) first: from the other side it should sit flat in its channel and spring back when pressed. It presses the Pi 5's power button, so a quick double press shuts the Pi down. It's optional.</li>
+    <li>The frame goes between the screen and the Pi: connect the ribbon and power cable to the screen, feed them through the frame, then fit the Pi and connect them to it. Its spacers are only needed if the screen's metal frame visibly lifts away from the glass at one end.</li>
+    <li>Use the supplied microSD extender, so the card can be reached from the top of the case.</li>
+    <li>Leave the port cover off to keep the USB ports free, and don't use the short USB-C extension: it isn't compatible with the 27&nbsp;W supply.</li>
+  </ul>
+
+  <h4>f. First-time settings</h4>
+  <p>These need a USB keyboard and mouse on the Pi, or SSH from the laptop (<code>ssh gwpiano@gwpiano.local</code>; see <a href="https://www.raspberrypi.com/documentation/computers/remote-access.html#ssh">Remote access: SSH</a>).</p>
+  <ol>
+    <li>Open <b>Preferences → Control Centre → Screens</b> (or <b>Screen Configuration</b>), set the touch screen (DSI) orientation to <b>Left</b>, and place it to the left of the main display. Tap each corner to check touch lines up. See <a href="https://www.raspberrypi.com/documentation/accessories/touch-display-2.html#change-display-orientation">Change display orientation</a>.</li>
     <li>Select the USB audio interface as the audio output: right-click the speaker icon on the taskbar and choose it. Chromium plays through the default output.</li>
-    <li>Open <b>Screen Configuration</b> (Preferences menu), rotate the touch screen to landscape and place it to the left of the main display. See <a href="https://www.raspberrypi.com/documentation/accessories/touch-display-2.html#change-display-orientation">Change display orientation</a>.</li>
-    <li>From the laptop, connect over SSH (<code>ssh gwpiano@gwpiano.local</code>; see <a href="https://www.raspberrypi.com/documentation/computers/remote-access.html#ssh">Remote access: SSH</a>) or open a terminal on the Pi, and update it once while it is online: <code>sudo apt update &amp;&amp; sudo apt full-upgrade -y</code>. Chromium comes with Raspberry Pi OS.</li>
+    <li>Install Chromium if it is missing. Raspberry Pi OS asks you to choose a browser when it first starts and removes the other, and the kiosk needs Chromium. With the Pi online (a network without a sign-in page, such as a phone hotspot), open a terminal and run <code>sudo apt update &amp;&amp; sudo apt install -y chromium</code>. On a good connection, also run <code>sudo apt full-upgrade -y</code>.</li>
+    <li>If a box asks you to <b>choose a password for a new keyring</b>, click <b>Cancel</b>. The kiosk doesn't use it; it appears when Chromium is opened by hand.</li>
   </ol>
-  <p>Then copy the built site from the laptop to the Pi over the network (see <a href="https://www.raspberrypi.com/documentation/computers/remote-access.html#scp">Remote access: scp</a>):</p>
-<pre><code>scp -r dist gwpiano@gwpiano.local:~/gw-piano-site</code></pre>
-  <p>To update the stand later, rebuild on the laptop, copy <code>dist</code> across again so that it replaces <code>~/gw-piano-site</code>, and restart the Pi. The kiosk loads the new pages by itself. The stand needs no internet connection at the event.
+
+  <h4>g. Copy the site to the Pi</h4>
+  <p><b>Over the network</b>, with the laptop and Pi on the same network (see <a href="https://www.raspberrypi.com/documentation/computers/remote-access.html#scp">Remote access: scp</a>):</p>
+<pre><code>scp -r dist gwpiano@gwpiano.local:~/gw-piano-site
+scp scripts/pi/install-kiosk.sh gwpiano@gwpiano.local:</code></pre>
+  <p><b>With a USB stick</b>, if the laptop can't reach the Pi: copy the <code>dist</code> folder and <code>scripts/pi/install-kiosk.sh</code> to the top level of the stick and eject it. On the Pi, plug it in, find its folder name with <code>ls /media/gwpiano/</code> (it can change, for example to <code>USBSTICK1</code>, if a stick was unplugged without ejecting), then copy, using that name:</p>
+<pre><code>cp -r /media/gwpiano/STICKNAME/dist ~/gw-piano-site
+cp /media/gwpiano/STICKNAME/install-kiosk.sh ~</code></pre>
+  <p>Eject the stick from the file manager before unplugging it. Don't leave personal files on a stick that travels with the stand.</p>
+  <p>To update the stand later, rebuild on the laptop and replace the site on the Pi: delete the old copy with <code>rm -rf ~/gw-piano-site</code>, copy <code>dist</code> across again as above, and restart the Pi. Copying onto an existing <code>~/gw-piano-site</code> would put <code>dist</code> inside it instead. The kiosk clears its saved pages at every start, so it loads the new version by itself. The stand needs no internet connection at the event.</p>
 
   <h3>3. Optional: set a mode pad</h3>
   <p>The touch screen switches mode on its own. A pad on the keyboard lets a player switch mode without taking a hand off the keys, and keeps a way to switch if the touch screen fails. Skip this step if the keyboard has no programmable pads.</p>
@@ -202,16 +231,16 @@ gw-piano --output dist</code></pre>
   </ol>
 
   <h3>4. Install the kiosk</h3>
-  <p>With both screens connected, copy the installer from the laptop to the Pi, then run it over SSH as the desktop user, without <code>sudo</code>:</p>
-<pre><code>scp scripts/pi/install-kiosk.sh gwpiano@gwpiano.local:
-ssh gwpiano@gwpiano.local
-bash install-kiosk.sh
+  <p>With both screens connected and the site in <code>~/gw-piano-site</code>, run the installer once as the desktop user, without <code>sudo</code>, in a terminal on the Pi or over SSH:</p>
+<pre><code>bash ~/install-kiosk.sh
 sudo reboot</code></pre>
+  <p>It only needs running once: after that the kiosk starts by itself whenever the Pi is switched on, about 30 seconds after power-up. Run it again if the screens change, or to pick up a newer version of the installer.</p>
   <p>It serves the site to the Pi itself and opens both pages at login: the live page full-screen on the HDMI screen and the controls on the touch screen. The Pi must log in to the desktop automatically (<code>raspi-config</code> → System Options). Both pages use one Chromium profile, so they can talk to each other.</p>
   <ul>
-    <li>The first time, Chromium asks to allow MIDI devices on the live page. Allow it once; the choice is saved in the profile.</li>
+    <li>The first time, Chromium may ask to allow MIDI devices on the live page. Allow it once; the choice is saved in the profile.</li>
     <li>For testing without a keyboard, the live page also responds to the computer keys A W S E D F T G Y H U J K O L P ; ' (C4–F5), and M switches mode.</li>
     <li>If a page opens on the wrong screen, list the display names with <code>wlr-randr</code> in a terminal on the Pi, then run the installer again with <code>LIVE_OUTPUT=HDMI-A-1 TOUCH_OUTPUT=DSI-2</code> (using your names) in front of <code>bash</code>.</li>
+    <li>Click the live page and press <b>Ctrl+Shift+R</b> if it ever shows an old version.</li>
     <li>Close a page with Alt+F4. To see errors, run <code>journalctl --user -t gw-piano-kiosk</code>. To undo the setup, run <code>bash install-kiosk.sh --uninstall</code>.</li>
   </ul>
 
