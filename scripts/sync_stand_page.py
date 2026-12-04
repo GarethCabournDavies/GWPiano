@@ -38,6 +38,7 @@ for source, target in PAGES.items():
                         '<img src="gw-piano-dark.svg" alt="GW Piano" height="64" style="height:64px;width:auto"></a>\n'
                         '  <a href="./" style="font-weight:600">← Back to GW Piano</a>\n  <span class="eyebrow">Outreach stand', 1)
     (web / target).write_text("<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
+                              "<link rel=\"icon\" type=\"image/svg+xml\" href=\"gw-piano-mark.svg\">"
                               "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
                               + page + "\n</html>\n")
     print(f"Wrote {web / target}")

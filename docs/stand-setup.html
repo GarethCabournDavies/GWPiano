@@ -156,7 +156,7 @@ gw-piano --output dist</code></pre>
   <ol>
     <li>On the laptop, install <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a> (Windows, macOS and Linux) and put the microSD card in the laptop's card reader.</li>
     <li>In Imager choose <b>Raspberry Pi 5</b> as the device, <b>Raspberry Pi OS (64-bit)</b> (the version with desktop) as the OS, and the microSD card as the storage.</li>
-    <li>When Imager offers to customise settings, set the hostname to <code>gwpiano</code>, create a user name and password, enter the Wi-Fi name and password, and on the Services tab turn on <b>SSH</b> with password authentication. Then write the card. Imager's own walk-through, with screenshots, is in <a href="https://www.raspberrypi.com/documentation/computers/getting-started.html#imager-install">Install using Imager</a>.</li>
+    <li>When Imager offers to customise settings, set the hostname to <code>gwpiano</code>, create the user <code>gwpiano</code> with a password the stand team can share, enter the Wi-Fi name and password, and on the Services tab turn on <b>SSH</b> with password authentication. Then write the card. Imager's own walk-through, with screenshots, is in <a href="https://www.raspberrypi.com/documentation/computers/getting-started.html#imager-install">Install using Imager</a>.</li>
   </ol>
 
   <h4>b. Fit the Active Cooler</h4>
@@ -188,11 +188,11 @@ gw-piano --output dist</code></pre>
   <ol>
     <li>Select the USB audio interface as the audio output: right-click the speaker icon on the taskbar and choose it. Chromium plays through the default output.</li>
     <li>Open <b>Screen Configuration</b> (Preferences menu), rotate the touch screen to landscape and place it to the left of the main display. See <a href="https://www.raspberrypi.com/documentation/accessories/touch-display-2.html#change-display-orientation">Change display orientation</a>.</li>
-    <li>From the laptop, connect over SSH (<code>ssh gwpiano.local</code>; see <a href="https://www.raspberrypi.com/documentation/computers/remote-access.html#ssh">Remote access: SSH</a>) or open a terminal on the Pi, and update it once while it is online: <code>sudo apt update &amp;&amp; sudo apt full-upgrade -y</code>. Chromium comes with Raspberry Pi OS.</li>
+    <li>From the laptop, connect over SSH (<code>ssh gwpiano@gwpiano.local</code>; see <a href="https://www.raspberrypi.com/documentation/computers/remote-access.html#ssh">Remote access: SSH</a>) or open a terminal on the Pi, and update it once while it is online: <code>sudo apt update &amp;&amp; sudo apt full-upgrade -y</code>. Chromium comes with Raspberry Pi OS.</li>
   </ol>
   <p>Then copy the built site from the laptop to the Pi over the network (see <a href="https://www.raspberrypi.com/documentation/computers/remote-access.html#scp">Remote access: scp</a>):</p>
-<pre><code>scp -r dist gwpiano.local:~/gw-piano-site</code></pre>
-  <p>To update the stand later, rebuild on the laptop and copy <code>dist</code> across again. The stand needs no internet connection at the event.
+<pre><code>scp -r dist gwpiano@gwpiano.local:~/gw-piano-site</code></pre>
+  <p>To update the stand later, rebuild on the laptop, copy <code>dist</code> across again so that it replaces <code>~/gw-piano-site</code>, and restart the Pi. The kiosk loads the new pages by itself. The stand needs no internet connection at the event.
 
   <h3>3. Optional: set a mode pad</h3>
   <p>The touch screen switches mode on its own. A pad on the keyboard lets a player switch mode without taking a hand off the keys, and keeps a way to switch if the touch screen fails. Skip this step if the keyboard has no programmable pads.</p>
@@ -201,23 +201,24 @@ gw-piano --output dist</code></pre>
     <li>If the pad is lit, give it a bright colour so visitors can find it.</li>
   </ol>
 
-  <h3>4. Start the kiosk</h3>
-  <p>Serve the built site locally and open both pages in one Chromium profile. One profile is needed so the pages can talk to each other.</p>
-<pre><code>python3 -m http.server 8000 --directory ~/gw-piano-site &amp;
-chromium-browser --autoplay-policy=no-user-gesture-required --noerrdialogs --disable-infobars \
-  --app=http://localhost:8000/kiosk-live.html --window-position=720,0 --start-fullscreen &amp;
-sleep 5
-chromium-browser --app=http://localhost:8000/kiosk-controls.html --window-position=0,0 --start-fullscreen &amp;</code></pre>
+  <h3>4. Install the kiosk</h3>
+  <p>With both screens connected, copy the installer from the laptop to the Pi, then run it over SSH as the desktop user, without <code>sudo</code>:</p>
+<pre><code>scp scripts/pi/install-kiosk.sh gwpiano@gwpiano.local:
+ssh gwpiano@gwpiano.local
+bash install-kiosk.sh
+sudo reboot</code></pre>
+  <p>It serves the site to the Pi itself and opens both pages at login: the live page full-screen on the HDMI screen and the controls on the touch screen. The Pi must log in to the desktop automatically (<code>raspi-config</code> → System Options). Both pages use one Chromium profile, so they can talk to each other.</p>
   <ul>
     <li>The first time, Chromium asks to allow MIDI devices on the live page. Allow it once; the choice is saved in the profile.</li>
     <li>For testing without a keyboard, the live page also responds to the computer keys A W S E D F T G Y H U J K O L P ; ' (C4–F5), and M switches mode.</li>
+    <li>If a page opens on the wrong screen, list the display names with <code>wlr-randr</code> in a terminal on the Pi, then run the installer again with <code>LIVE_OUTPUT=HDMI-A-1 TOUCH_OUTPUT=DSI-2</code> (using your names) in front of <code>bash</code>.</li>
+    <li>Close a page with Alt+F4. To see errors, run <code>journalctl --user -t gw-piano-kiosk</code>. To undo the setup, run <code>bash install-kiosk.sh --uninstall</code>.</li>
   </ul>
 
-  <h3>5. Autostart and lock down</h3>
+  <h3>5. Lock down</h3>
   <ul>
-    <li>Put the commands above in a systemd user service or the desktop autostart file, so the stand is playable about 30 seconds after you plug it in.</li>
-    <li>Use the read-only overlay filesystem (<code>raspi-config</code> → Performance), so the SD card survives power being pulled at the end of the day.</li>
-    <li>Turn off screen blanking.</li>
+    <li>Turn off screen blanking (<code>raspi-config</code> → Display Options).</li>
+    <li>Last of all, once the MIDI permission, audio output and screen layout are saved and survive a reboot, turn on the read-only overlay filesystem (<code>raspi-config</code> → Performance), so the SD card survives power being pulled at the end of the day. Turn it off again before changing any settings.</li>
   </ul>
 
   <h3>6. Check it stays cool</h3>
