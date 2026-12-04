@@ -9,6 +9,8 @@
   /* Larger stand screen: timeseries, spectrogram and histogram stacked full-screen. Sizes are in rem and the
      root size follows the viewport, matching kiosk-controls.html, so the layout keeps its proportions on any monitor. */
   html { font-size: min(2.6vh, 1.5vw); height: 100%; }
+  /* A kiosk screen never scrolls, so content that briefly overhangs an edge cannot shift the layout. */
+  html, body { overflow: hidden; }
   body { height: 100%; margin: 0; box-sizing: border-box; padding: .7rem 1.1rem; cursor: none;
          color: var(--text); font: 1rem/1.35 var(--font-body);
          background: radial-gradient(ellipse at 20% 0%, var(--panel), transparent 60%),
@@ -28,7 +30,8 @@
               text-transform: uppercase; color: var(--accent-text); margin: 0 0 .3rem; display: flex; justify-content: space-between; }
   .panel h2 span + span { font-family: var(--font-body); font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--muted); }
   canvas { width: 100%; height: 100%; display: block; min-height: 0; }
-  #markers { position: absolute; inset: 1.65rem .9rem .5rem; pointer-events: none; }
+  #markers { position: absolute; inset: 1.65rem .9rem .5rem; pointer-events: none;
+             overflow: hidden; }   /* a new label starts at the right edge; clip it to the strip */
   #markers span { position: absolute; bottom: 0; transform: translateX(-1px); border-left: 1px solid; padding-left: .3rem;
                   font-size: .7rem; height: 100%; display: flex; align-items: flex-end; white-space: nowrap; opacity: .9; }
   .scale { position: absolute; left: 1.2rem; top: 1.65rem; bottom: .5rem; display: flex; flex-direction: column; justify-content: space-between;
