@@ -49,6 +49,16 @@ svg .box{fill:var(--g-surface);stroke:var(--g-line);stroke-width:1.5}
 svg .wire{stroke:var(--g-muted);stroke-width:1.5;fill:none}
 svg .audio{stroke:var(--accent)}
 a{color:var(--accent)}
+.check{list-style:none;padding-left:0}
+.check li::before{content:"☐ ";font-weight:700}
+/* Print: plain black on white; the pack sections each start a new page */
+@media print{
+  :root{--g-bg:#fff;--g-surface:#fff;--g-fg:#000;--g-muted:#333;--accent:#000;--h3:#000}
+  body{font-size:10pt;line-height:1.4}main{padding:0;gap:12px}h1{font-size:18pt}h2{font-size:13pt}h3{font-size:11pt}
+  img,header>a{display:none}ul,ol,dl{gap:3px}section{gap:6px}
+  li,dd,tr,img{break-inside:avoid}h2,h3{break-after:avoid}
+  a{color:inherit;text-decoration:none}
+}
 </style>
 
 <main>
@@ -57,7 +67,7 @@ a{color:var(--accent)}
   <a href="./" style="font-weight:600">← Back to GW Piano</a>
   <span class="eyebrow">Outreach stand · on the day</span>
   <h1>GW Piano Stand: on the day</h1>
-  <p class="lede">How to set out and run the GW Piano stand at an event, and what to tell visitors. No piano skills are needed. The one-off build is on the <a href="stand.html">setup page</a>.</p>
+  <p class="lede">How to pack, set out, run and pack away the GW Piano stand at an event. No piano skills are needed. Print it and keep it in the kit box, with the <a href="stand-faq.html">volunteer FAQ</a> on the table. The one-off build is on the <a href="stand.html">setup page</a>.</p>
 </header>
 
 <section>
@@ -66,13 +76,13 @@ a{color:var(--accent)}
   <h3>Making the screens full screen</h3>
   <p>On the stand, both pages open full screen by themselves when the Pi starts. If one shows a browser frame or tab bar:</p>
   <ul>
-    <li><b>Quickest fix:</b> unplug the Pi's power and plug it back in. Both screens come back full screen in about 30 seconds.</li>
+    <li><b>Quickest fix:</b> unplug the keyboard and the USB audio adapter from the Pi, then unplug the Pi's power and plug it back in. Plug them back in once both screens are up. Both screens come back full screen in about 30 seconds.</li>
     <li><b>With a computer keyboard plugged into the Pi:</b> tap the screen that is not full screen, then press <kbd>F11</kbd>. Press <kbd>F11</kbd> again to leave full screen.</li>
     <li><b>Running the pages on a laptop</b> (for example to test or demonstrate): open each link above in its own window in the same browser, drag each window to its screen, click it and press <kbd>F11</kbd> on Windows or Linux, or <kbd>Ctrl</kbd>+<kbd>⌘</kbd>+<kbd>F</kbd> on a Mac.</li>
   </ul>
   <h3>Larger screen: timeseries, spectrogram and histogram</h3>
   <img src="stand-screen-waveform.png" alt="Live screen: scrolling strain timeseries, spectrogram showing each chirp sweeping up in frequency, and the LVK mass histogram with a coloured line for each key" style="width:100%;border-radius:10px">
-  <p>The top strip is a live timeseries of the sound being played, scrolling from right to left over the last 4.5 seconds, with each note labelled by its mass and mode. Underneath, a spectrogram on the same time axis shows each chirp sweeping up in frequency. Musical-mode notes then hold a flat line at the note's pitch. The bottom panel is the catalogue histogram from the website, with a coloured line for each key at its mass. Played notes stack up as striped bars, and the key currently sounding is highlighted.</p>
+  <p>The top strip is a live timeseries of the sound being played, scrolling from right to left over the last 4.5 seconds, with each note labelled by its mass and mode. Underneath, a spectrogram on the same time axis shows each chirp sweeping up in frequency. Musical-mode notes then hold a flat line at the note's pitch. The bottom panel is the catalogue histogram from the website, with a coloured line for each key at its mass. Played notes since the last reset show as pink striped bars, and the key currently sounding is highlighted. Both histograms are drawn as proportions, so the blue catalogue keeps its shape however many notes are played.</p>
   <h3>Touch screen: controls</h3>
   <img src="stand-screen-touch.png" alt="Touch screen: Scientific and Musical mode switch, eight notable detection tiles each with its chirp, four example tunes, Play every detection, Timeline, Stop and Reset played notes" style="width:100%;border-radius:10px">
   <p>The touch screen has large targets for small hands:</p>
@@ -104,24 +114,56 @@ a{color:var(--accent)}
     <li><b>Hard volume cap.</b> Set the maximum level once in software (the ALSA mixer level; the kiosk page also caps its own output level), so turning the speaker knob cannot push it past that level. Busy halls run at about 65–75 dB(A), so aim for about 75–80 dB(A) at the player's position. Set it with a phone sound-meter app at the event, then check the level at the next stand along: there it should sit below the room's own background noise.</li>
     <li><b>Headphones for busy or quiet rooms.</b> A small headphone amp drives two pairs of closed-back headphones, so the stand can go completely silent. Wipe the headphones between visitors.</li>
     <li><b>Mind the low notes.</b> Bass carries furthest. The sound is already one-shot and short, but if neighbours complain, use the low-cut on the speakers or keep visitors to the middle octaves.</li>
-    <li><b>Example tunes and Play detections in order</b> are the loudest moments, because many notes overlap. Lower the cap for those, or run them on headphones.</li>
+    <li><b>Example tunes and ▶ Play every detection</b> are the loudest moments, because many notes overlap. Lower the cap for those, or run them on headphones.</li>
   </ul>
 </section>
 
 <section>
-  <h2>Before the doors open</h2>
-  <ul>
-    <li>Put the keyboard on its X-stand, the touch screen (with the Pi) and monitor on the table beside it, and a speaker either side of the monitor. Plug the Pi, monitor and speakers into one extension lead.</li>
-    <li>Plug the Pi in last but one and the speakers last. The stand starts by itself and is playable in about 30 seconds.</li>
-    <li>Switch the speakers on last and off first, to avoid pops.</li>
-    <li>Before the doors open, check the volume from the neighbouring stands, and ask them to tell you if it bothers them.</li>
-    <li>Start with musical mode for melodies. Switch to scientific mode to show that heavier binaries chirp lower and for longer.</li>
-    <li>A single key in scientific mode is the "what LIGO hears" moment. The waveform screen shows the matching strain.</li>
+  <h2>What to bring</h2>
+  <ul class="check">
+    <li>Touch screen in its case, with the Pi on the back, and the Pi's 27&nbsp;W USB-C power supply</li>
+    <li>Monitor or TV, its power lead, and the micro-HDMI to HDMI cable</li>
+    <li>MIDI keyboard, its USB cable and its X-stand</li>
+    <li>USB audio adapter and the cable from it to the speakers</li>
+    <li>Two speakers and their power leads</li>
+    <li>Extension lead (at least four sockets)</li>
+    <li>Headphones and a headphone amp, if the room may be quiet</li>
+    <li>Printed volunteer FAQ, fact cards, and this pack</li>
+    <li>Tape (to cover the keyboard's octave buttons, and to tidy cables) and wipes for the keys and headphones</li>
+    <li>Optional: a USB computer keyboard, for fixing things on the Pi</li>
   </ul>
+</section>
 
+<section class="page">
+  <h2>Setting up</h2>
+  <ol>
+    <li>Put the keyboard on its X-stand, and the touch screen and monitor on the table beside it, with a speaker either side of the monitor angled at the player.</li>
+    <li>Connect the monitor to the Pi's micro-HDMI port <b>next to the power socket</b> (port 0). Switch the monitor on.</li>
+    <li>Plug the monitor, the speakers and the Pi's power supply into the extension lead. <b>Leave the keyboard and the USB audio adapter unplugged from the Pi for now.</b></li>
+    <li>Plug the power supply into the Pi. After about 30 seconds the monitor shows the live display and the touch screen shows the controls.</li>
+    <li>Now plug the keyboard and the USB audio adapter into the Pi's USB ports, and switch the keyboard on.</li>
+    <li>Connect the speakers to the USB audio adapter and switch them on, with their volume knobs low.</li>
+    <li>Press a key and turn the speakers up until the sound is clear at the player's position. Check the level from the neighbouring stands, and ask them to say if it bothers them.</li>
+    <li>Tape over the keyboard's octave buttons, so visitors cannot shift the keys out of range.</li>
+    <li>Tap <b>Reset played notes</b> so the histogram starts empty.</li>
+  </ol>
+  <h3>The Pi does not start?</h3>
+  <p>If the screens stay blank or the Pi stops part-way through starting, <b>unplug the keyboard and the USB audio adapter from the Pi</b>, then unplug the Pi's power, wait five seconds and plug it back in. It should start normally. Plug the keyboard and adapter back in once both screens are up.</p>
+  <p class="note">Why: the Pi starts fine with either the keyboard or the audio adapter attached on its own, but with both attached at power-on it can stop before it finishes starting. Once it is running, both work together normally, so plugging them in after start-up avoids the problem. This is why step 3 above leaves them unplugged.</p>
 </section>
 
 <section>
+  <h2>Packing away</h2>
+  <ol>
+    <li>Turn the speakers down and switch them off first, to avoid a pop.</li>
+    <li>Shut the Pi down: press the button on the side of the touch screen case once, then press it again to confirm (or pick <b>Shutdown</b> if a menu appears). Wait until the screens go dark and the Pi's light turns red.</li>
+    <li>Unplug the Pi's power, then everything else.</li>
+    <li>Wipe the keys and headphones, and pack the cables with their devices.</li>
+  </ol>
+  <p class="note">Pulling the power without shutting down first usually does no harm, but can occasionally damage the Pi's memory card. Shut down properly when you can.</p>
+</section>
+
+<section class="page">
   <h2>Volunteer briefing</h2>
   <p>Volunteers do not need to play the piano. Single key presses are the science, and the touch screen plays the musical parts.</p>
   <p><b>The idea in one line:</b> each key is the sound of two black holes merging. Low notes are heavy black holes; high notes are light ones.</p>
@@ -129,21 +171,21 @@ a{color:var(--accent)}
   <ol>
     <li>"Press any key." Start in scientific mode: one key gives the chirp that LIGO hears.</li>
     <li>"Now try one at the far left, then one at the far right." Heavy black holes chirp lower and for longer; light ones chirp short and high.</li>
-    <li>Point at the monitor. The <b>timeseries</b> is the wave they just made. The <b>spectrogram</b> shows the frequency sweeping up as the black holes spiral together. On the <b>histogram</b>, the coloured line marks their key's mass, and the pink bars are the real black holes found by LIGO, Virgo and KAGRA.</li>
+    <li>Point at the monitor. The <b>timeseries</b> is the wave they just made. The <b>spectrogram</b> shows the frequency sweeping up as the black holes spiral together. On the <b>histogram</b>, the coloured line marks their key's mass, and the blue bars are the real black holes found by LIGO, Virgo and KAGRA.</li>
     <li>"Which key matches the most common real black holes?" Visitors hunt along the keyboard for the tallest blue bars.</li>
   </ol>
   <p><b>For visitors who want music:</b> tap <b>MUSICAL</b> on the touch screen, then <b>Example 1–4</b>. The tune plays by itself, and visitors can join in on the keys.</p>
   <p><b>The showpiece</b></p>
   <ul>
-    <li><b>▶ Play detections in order</b> plays every real detection, oldest first: "That's every black-hole merger we've heard."</li>
-    <li><b>Detection timeline</b> plays them with their real spacing, squeezed into 30 seconds.</li>
-    <li><b>■ Stop all</b> stops everything.</li>
+    <li><b>▶ Play every detection</b> plays every real detection, oldest first: "That's every black-hole merger we've heard."</li>
+    <li><b>Timeline</b> plays them with their real spacing, squeezed into 30 seconds.</li>
+    <li><b>■ Stop</b> stops everything.</li>
   </ul>
   <p><b>Housekeeping</b></p>
   <ul>
     <li><b>Reset played notes</b> clears the histogram between groups.</li>
     <li>If it is too loud or the room goes quiet, switch to headphones rather than turning the speakers up.</li>
-    <li>If something freezes, unplug the Pi's power and plug it back in. The stand restarts by itself in about 30 seconds.</li>
+    <li>If something freezes, unplug the keyboard and the USB audio adapter from the Pi, then unplug the Pi's power and plug it back in. Plug them back in once both screens are up. The stand restarts by itself in about 30 seconds.</li>
   </ul>
   <p><b>Useful lines</b></p>
   <ul>
@@ -154,14 +196,16 @@ a{color:var(--accent)}
   </ul>
 </section>
 
-<section>
+<section class="page">
   <h2>If something goes wrong</h2>
   <ul>
-    <li><b>No sound:</b> check the speakers are on and plugged into the USB audio interface, and that the volume knob is up.</li>
-    <li><b>Keys do nothing:</b> check the keyboard's USB cable is plugged into the Pi, then tap Stop.</li>
+    <li><b>No sound:</b> check the speakers are on and plugged into the USB audio interface, and that the volume knob is up. If the adapter was plugged in after start-up and there is still no sound, restart the Pi as in <i>Anything else freezes</i> below.</li>
+    <li><b>Keys do nothing:</b> check the keyboard is switched on and its USB cable is plugged into the Pi, then tap <b>■ Stop</b>.</li>
+    <li><b>Keys at one end are silent:</b> the keyboard's octave buttons were pressed. Switch the keyboard off and on to return to the middle octave.</li>
+    <li><b>The Pi does not start:</b> unplug the keyboard and the USB audio adapter, then unplug and replug the Pi's power. See <i>The Pi does not start?</i> under Setting up.</li>
     <li><b>The touch screen buttons stay grey:</b> the live display is still loading; wait 30 seconds.</li>
     <li><b>A screen shows a browser frame or tab bar:</b> see <i>Making the screens full screen</i> above.</li>
-    <li><b>Anything else freezes:</b> unplug the Pi's power and plug it back in. The stand restarts by itself in about 30 seconds.</li>
+    <li><b>Anything else freezes:</b> unplug the keyboard and the USB audio adapter from the Pi, then unplug the Pi's power and plug it back in. Plug them back in once both screens are up. The stand restarts by itself in about 30 seconds.</li>
     <li><b>The Pi is too hot or slow:</b> clear anything blocking the vents on the back of the touch screen case.</li>
   </ul>
 </section>

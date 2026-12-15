@@ -1,8 +1,8 @@
 """Copy the stand guides into the website.
 
-docs/stand-setup.html (parts and one-off setup) and docs/stand-day.html (running
-the stand at an event) are the guide sources. This writes
-src/gw_piano/web/stand.html and stand-day.html with their images, adding a link
+docs/stand-setup.html (parts and one-off setup), docs/stand-day.html (running
+the stand at an event) and docs/stand-faq.html (volunteer questions) are the guide
+sources. This writes src/gw_piano/web/stand.html, stand-day.html and stand-faq.html with their images, adding a link
 back to the keyboard. Prices and shop links are kept out of the repository, so
 the script refuses to publish a page containing either. Run after editing a
 guide, then rebuild.
@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # and the official Raspberry Pi documentation.
 ALLOWED_HOSTS = ("fonts.googleapis.com", "localhost", "github.com/icg-gravwaves/", "raspberrypi.com/")
 # Guide source -> published page name.
-PAGES = {"stand-setup.html": "stand.html", "stand-day.html": "stand-day.html"}
+PAGES = {"stand-setup.html": "stand.html", "stand-day.html": "stand-day.html", "stand-faq.html": "stand-faq.html"}
 
 web = ROOT / "src" / "gw_piano" / "web"
 for source, target in PAGES.items():

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="gw-piano-mark.svg"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GW Piano Stand: volunteer FAQ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="theme.css">
+<style>
+/* Layout: single reading column; wiring diagram and parts table scroll inside their own containers */
+:root{
+  --g-bg:#f5f6fa; --g-surface:var(--white); --g-fg:#161a2b; --g-muted:#5a6078; --g-line:#d9dce8;
+  --sci:var(--brand-blue); --mus:var(--highlight-pink); --accent:var(--brand-blue); --h3:var(--brand-purple);
+  --display:var(--font-heading); --body:var(--font-body); --mono:ui-monospace,SFMono-Regular,Menlo,monospace; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --g-bg:var(--bg); --g-surface:var(--panel); --g-fg:var(--text); --g-muted:var(--muted); --g-line:var(--line);
+  --sci:var(--brand-blue-bright); --mus:var(--highlight-pink); --accent:var(--brand-blue-bright); --h3:var(--text); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --g-bg:var(--bg); --g-surface:var(--panel); --g-fg:var(--text); --g-muted:var(--muted); --g-line:var(--line);
+  --sci:var(--brand-blue-bright); --mus:var(--highlight-pink); --accent:var(--brand-blue-bright); --h3:var(--text); color-scheme:dark}
+body{background:var(--g-bg);color:var(--g-fg);font:16px/1.6 var(--body)}
+main{max-width:860px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--weight-heading);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:2.4rem}h2{font-size:1.5rem}h3{font-size:1.1rem}
+/* University palette: blue section headings over a purple rule, purple sub-headings (text colour in dark mode) */
+h2{color:var(--accent);padding-bottom:.35rem;border-bottom:3px solid var(--brand-purple)}h3{color:var(--h3)}
+section{display:grid;gap:14px;min-width:0}
+p,li{max-width:68ch;margin:0}
+ul,ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.lede{color:var(--g-muted);font-size:1.1rem}
+.eyebrow{font:600 .75rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+code,pre{font-family:var(--mono);font-size:.85rem}
+code{background:var(--g-surface);border:1px solid var(--g-line);border-radius:4px;padding:1px 5px}
+pre{background:var(--g-surface);border:1px solid var(--g-line);border-radius:8px;padding:14px;overflow-x:auto;margin:0;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.mode{border:1px solid var(--g-line);border-radius:10px;padding:16px;background:var(--g-surface);display:grid;gap:6px}
+.mode b{font-family:var(--display);font-size:1.1rem}
+.mode.sci{border-top:4px solid var(--sci)}.mode.mus{border-top:4px solid var(--mus)}
+.scroll{overflow-x:auto;border:1px solid var(--g-line);border-radius:10px;background:var(--g-surface)}
+table{border-collapse:collapse;width:100%;min-width:420px;font-size:.92rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--g-line);vertical-align:top}
+th{font:600 .75rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--g-muted)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{font-weight:600;border-bottom:0}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;padding:1px 7px;border-radius:99px;border:1px solid var(--g-line);color:var(--g-muted)}
+.note{border-left:3px solid var(--accent);padding:4px 0 4px 14px;color:var(--g-muted)}
+svg text{fill:var(--g-fg);font:13px var(--body)}
+svg .sub{fill:var(--g-muted);font-size:11px}
+svg .box{fill:var(--g-surface);stroke:var(--g-line);stroke-width:1.5}
+svg .wire{stroke:var(--g-muted);stroke-width:1.5;fill:none}
+svg .audio{stroke:var(--accent)}
+a{color:var(--accent)}
+dl{margin:0;display:grid;gap:14px}
+dt{font-weight:700}
+dd{margin:0;max-width:68ch}
+/* Print: plain black on white, no page breaks inside an answer */
+@media print{
+  :root{--g-bg:#fff;--g-surface:#fff;--g-fg:#000;--g-muted:#333;--accent:#000;--h3:#000}
+  body{font-size:10pt;line-height:1.4}main{padding:0;gap:12px}h1{font-size:18pt}h2{font-size:13pt}h3{font-size:11pt}
+  img,header>a{display:none}ul,ol,dl{gap:3px}section{gap:6px}
+  dt,dd{break-inside:avoid}dt{break-after:avoid}section{break-inside:auto}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+<main>
+<header style="display:grid;gap:10px">
+  <a href="./" aria-label="Back to GW Piano" style="justify-self:start;background:#0e1120;border-radius:12px;padding:10px 16px;line-height:0"><img src="gw-piano-dark.svg" alt="GW Piano" height="64" style="height:64px;width:auto"></a>
+  <a href="./" style="font-weight:600">← Back to GW Piano</a>
+  <span class="eyebrow">Outreach stand · volunteer FAQ</span>
+  <h1>GW Piano Stand: volunteer FAQ</h1>
+  <p class="lede">Short answers to the questions visitors ask most, and what to do when something on the stand misbehaves. Print it double-sided and keep it on the table. Setting out the stand is in the <a href="stand-day.html">on-the-day pack</a>.</p>
+</header>
+
+<section>
+  <h2>The idea in one line</h2>
+  <p class="note">Every key is the sound of two black holes spiralling together and merging. Low notes are heavy black holes; high notes are light ones.</p>
+</section>
+
+<section>
+  <h2>About the sound</h2>
+  <dl>
+    <dt>What am I hearing?</dt>
+    <dd>The gravitational wave from two equal black holes merging, played straight through the speakers. Each sound is computed with a model of the waves that LIGO, Virgo and KAGRA use to find real signals. Nothing is sped up or pitch-shifted: for black holes of this size the waves really are at audio frequencies.</dd>
+    <dt>Is this real detector data?</dt>
+    <dd>No. Real detector data is buried in noise, so each key plays a clean simulated wave. The blue histogram on the monitor is real, though: it shows the masses of the black holes the detectors have actually found.</dd>
+    <dt>What is the "chirp"?</dt>
+    <dd>As the two black holes spiral closer, they orbit faster and faster, so the wave rises in pitch and gets louder until they merge. Then it dies away in a fraction of a second.</dd>
+    <dt>Why are heavy black holes lower notes?</dt>
+    <dd>Bigger black holes are bigger objects, so they are still orbiting relatively slowly when they touch and merge. Each octave down the keyboard doubles the mass.</dd>
+    <dt>Why do low notes last longer?</dt>
+    <dd>Heavier systems chirp more slowly, so more of the wave falls in the range we can hear. Light systems are over in a quick "blip".</dd>
+    <dt>What is the difference between Scientific and Musical?</dt>
+    <dd><b>Scientific</b> plays the wave exactly as the model gives it. <b>Musical</b> keeps the chirp's peak and adds a short piano-like tone at the note's pitch, so tunes are recognisable. That added tone is not physics.</dd>
+    <dt>Could I hear a real one with my ears?</dt>
+    <dd>Only if you were a few times farther out than Pluto is from the Sun, measured from the collision itself. The detectors pick them up from over a billion light-years away.</dd>
+    <dt>Are the black holes really equal in mass and not spinning?</dt>
+    <dd>Not usually. The piano keeps it simple so that each key means one thing: the mass of each black hole.</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>About the screens</h2>
+  <dl>
+    <dt>What is on the big screen?</dt>
+    <dd>Top: the wave you just played, scrolling past, labelled with its mass. Middle: a spectrogram, where each chirp shows as a line sweeping up in pitch. Bottom: the mass histogram.</dd>
+    <dt>What do the blue and pink bars mean?</dt>
+    <dd><b>Blue</b>: the black holes found so far (about 530 objects from 266 confident detections in the bundled catalogue). <b>Pink stripes</b>: the notes played on the stand since the last reset. Both are drawn as proportions, so their shapes can be compared however many notes have been played. The coloured vertical lines show where each key sits.</dd>
+    <dt>Which key sounds like the most common real black holes?</dt>
+    <dd>Ask visitors to find the tallest blue bars, then the key whose line sits there. It is a good challenge.</dd>
+    <dt>Why are there no blue bars for the highest keys?</dt>
+    <dd>Those keys stand for objects lighter than about 3 times the Sun's mass. Objects that light are usually neutron stars, not black holes.</dd>
+    <dt>What are the eight tiles on the touch screen?</dt>
+    <dd>Famous detections, played at their own pitch. They include GW150914 (the first ever), GW170817 (two neutron stars, also seen with telescopes) and GW231123 (the heaviest so far, the "bass note").</dd>
+    <dt>What do Play every detection and Timeline do?</dt>
+    <dd><b>Play every detection</b> plays every confident detection in turn, oldest first. <b>Timeline</b> plays them with their real spacing in time, squeezed into 30 seconds, so you can hear the detection rate grow as the detectors improved.</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>About the detectors</h2>
+  <dl>
+    <dt>How do we detect them?</dt>
+    <dd>With laser interferometers: L-shaped detectors with arms several kilometres long. A passing wave stretches one arm and squeezes the other by less than a thousandth of the width of a proton.</dd>
+    <dt>Where are the detectors?</dt>
+    <dd>LIGO has two in the USA, Virgo is in Italy and KAGRA is in Japan. Using several at once confirms a signal and shows roughly where it came from.</dd>
+    <dt>Are gravitational waves dangerous?</dt>
+    <dd>No. They pass through us, and the Earth, all the time, far too weakly to feel.</dd>
+    <dt>What about bigger black holes?</dt>
+    <dd>Supermassive black holes merge far more slowly. You would need a piano about 2 metres longer to reach them, and the future LISA space mission will listen for them.</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>When something goes wrong</h2>
+  <dl>
+    <dt>Keys do nothing</dt>
+    <dd>Check the keyboard is switched on and its USB cable is in the Pi. Tap <b>■ Stop</b> on the touch screen. If the keyboard's octave buttons were pressed, switch the keyboard off and on to return it to the middle octave.</dd>
+    <dt>Some keys at one end are silent</dt>
+    <dd>Someone pressed the keyboard's octave buttons. Switch the keyboard off and on.</dd>
+    <dt>No sound</dt>
+    <dd>Check the speakers are switched on, plugged into power and into the small USB audio adapter, and that their volume knob is up.</dd>
+    <dt>The touch screen buttons are grey</dt>
+    <dd>The big screen is still loading. Wait 30 seconds.</dd>
+    <dt>A screen shows a browser frame, or something freezes</dt>
+    <dd>Unplug the keyboard and the USB audio adapter from the Pi, then unplug the Pi's power, wait five seconds, and plug it back in. It restarts by itself in about 30 seconds; plug the keyboard and adapter back in once both screens are up.</dd>
+    <dt>The Pi does not start after a restart</dt>
+    <dd>Unplug the keyboard and the USB audio adapter from the Pi, then unplug and replug the Pi's power. Once both screens are up, plug the keyboard and adapter back in. The on-the-day pack explains why.</dd>
+    <dt>It is too loud, or a neighbour complains</dt>
+    <dd>Turn the speaker knobs down, and point the speakers at the player rather than out into the room.</dd>
+    <dt>The histogram is full of pink from the last group</dt>
+    <dd>Tap <b>Reset played notes</b> on the touch screen.</dd>
+  </dl>
+</section>
+</main>
+
+</html>
