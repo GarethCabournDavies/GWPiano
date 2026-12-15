@@ -234,7 +234,6 @@ function playDetections(condensed) {
   const ticket = generation;
   const plan = catalogPlan(eventTimeline(catalog.events, condensed, 30, DETECTION_SPACING), notes, DETECTION_SPACING);
   const at = context.currentTime + 0.05;
-  state.played = []; drawHistogram();
   state.busy = condensed ? 'timeline' : 'detections'; broadcast();
   batch = scheduleCatalog(context, plan, note => buffers[state.mode].get(note.midi), master, at, () => {
     if (ticket === generation) { batch = null; state.busy = null; broadcast(); }
