@@ -465,7 +465,6 @@ function drawHistogram() {
     <rect width="8" height="8" fill="var(--played)" opacity=".35"/><rect width="3" height="8" fill="var(--played)"/></pattern></defs>
     ${keyLines}${bars(catalogCounts, () => 'var(--catalog)')}${bars(playedCounts, i => i === sounding ? '#fff' : 'url(#stripe)')}
     <line x1="0" y1="${H}" x2="${W}" y2="${H}" stroke="var(--line)"/>${ticks}${keyLabels}`;
-  document.querySelector('#played-count').textContent = `${state.played.length} components played`;
 }
 
 // Chromium on the stand runs with --autoplay-policy=no-user-gesture-required,
