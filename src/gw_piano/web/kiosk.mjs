@@ -428,7 +428,11 @@ function drawHistogram() {
   const catalogCounts = new Array(count).fill(0), playedCounts = new Array(count).fill(0);
   for (const mass of catalogMasses) if (mass < 150) catalogCounts[bins.index(mass)]++;
   for (const mass of state.played) if (mass < 150) playedCounts[bins.index(mass)]++;
-  const peak = Math.max(1, ...catalogCounts, ...playedCounts);
+  // Plot each histogram as a fraction of its own total (equal-width bins, so this is a density), scaled so the
+  // catalogue always fills the panel; a played bin denser than the catalogue's peak is clipped at the top.
+  const density = counts => { const total = counts.reduce((a, b) => a + b, 0) || 1; return counts.map(n => n / total); };
+  const catalogDensity = density(catalogCounts), playedDensity = density(playedCounts);
+  const peak = Math.max(1e-9, ...catalogDensity);
   const sounding = state.lastNote ? bins.index(state.lastNote.mass) : -1;
   // Draw in the SVG's own pixel size (viewBox = box), so bars fill the panel and text keeps its true shape.
   const box = svg.getBoundingClientRect();
@@ -436,7 +440,7 @@ function drawHistogram() {
   const font = parseFloat(getComputedStyle(svg).fontSize) || 13, row = font * 1.25;
   const W = box.width, H = box.height - font * 1.6, bw = W / count;
   svg.setAttribute('viewBox', `0 0 ${W.toFixed(1)} ${box.height.toFixed(1)}`);
-  const bars = (counts, fill) => counts.map((n, i) => n ?
+  const bars = (counts, fill) => counts.map(n => Math.min(n, peak)).map((n, i) => n ?
     `<rect x="${(i * bw).toFixed(1)}" y="${(H - H * n / peak).toFixed(1)}" width="${(bw - 1).toFixed(1)}" height="${(H * n / peak).toFixed(1)}" fill="${fill(i)}"/>` : '').join('');
   // One rainbow line per key at its component mass, coloured by pitch class as on the main page.
   const noteColor = midi => `hsl(${((midi - 21) % 12 + 12) % 12 * 25}, 85%, 70%)`;
@@ -462,7 +466,7 @@ function drawHistogram() {
     `<text x="${W * m / 150}" y="${(H + font * 1.3).toFixed(1)}" text-anchor="${m === 0 ? 'start' : m === 150 ? 'end' : 'middle'}">${m}${m === 150 ? massMarkup(' M☉') : ''}</text>`).join('');
   svg.innerHTML = `<defs><pattern id="stripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
     <rect width="8" height="8" fill="var(--played)" opacity=".35"/><rect width="3" height="8" fill="var(--played)"/></pattern></defs>
-    ${keyLines}${bars(catalogCounts, () => 'var(--catalog)')}${bars(playedCounts, i => i === sounding ? '#fff' : 'url(#stripe)')}
+    ${keyLines}${bars(catalogDensity, () => 'var(--catalog)')}${bars(playedDensity, i => i === sounding ? '#fff' : 'url(#stripe)')}
     <line x1="0" y1="${H}" x2="${W}" y2="${H}" stroke="var(--line)"/>${ticks}${keyLabels}`;
 }
 
