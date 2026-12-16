@@ -52,6 +52,19 @@ const riff = bar => [
   [67, bar, 2.25], [67, bar, 2.5], [69, bar, 3], [71, bar, 3.5]
 ];
 
+/** Example 5: a 16-quaver F♯ minor riff, three times over. The second and third times (bars 3 and 5)
+ * open with an F♯ minor chord struck twice in quick succession in place of the first riff note. */
+function example5Notes(quaver = 60 / 160 / 2) {
+  const Fs = 54, Fs4 = 66, Gs = 56, As = 58, Cs = 61, A = 57;
+  const riff = [Fs, Fs, Fs, Fs, Fs, Fs, Fs, Fs, Fs, Fs4, Fs, Cs, Fs, As, Fs, Gs];
+  const at = beats => Math.round(beats * quaver * 100) / 100;
+  return [0, 1, 2].flatMap(r => riff.flatMap((midi, i) => {
+    const start = r * 16 + i;
+    if (r > 0 && i === 0) return [...chord([Fs, A, Cs, Fs4], at(start)), ...chord([Fs, A, Cs, Fs4], at(start + 0.5))];
+    return [[midi, at(start)]];
+  }));
+}
+
 // MIDI: C3=48, G3=55, C4=60, G4=67, C5=72. The keyboard covers C3–C6.
 export const tunes = [
   {
@@ -102,6 +115,14 @@ export const tunes = [
       ...riff(0), ...riff(1), ...riff(2),
       [72, 3, 0], [71, 3, 1], [69, 3, 2], [71, 3, 3]                 // C B A B
     ])
+  },
+  {
+    id: 'example-5',
+    label: 'Example 5',
+    // F♯ minor quaver riff, played three times: eight repeated F♯3s, then
+    // F♯3 F♯4 F♯3 C♯4 F♯3 A♯3 F♯3 G♯3. Bars 3 and 5 open with a double-struck
+    // F♯3 A3 C♯4 F♯4 chord. 160 bpm.
+    notes: example5Notes()
   }
 ];
 
