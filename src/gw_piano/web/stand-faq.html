@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="gw-piano-mark.svg"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GW Piano Stand: volunteer FAQ</title>
+<title>GW Piano Stand: volunteer guide</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="theme.css">
 <style>
@@ -65,9 +65,9 @@ dd{margin:0;max-width:68ch}
 <header style="display:grid;gap:10px">
   <a href="./" aria-label="Back to GW Piano" style="justify-self:start;background:#0e1120;border-radius:12px;padding:10px 16px;line-height:0"><img src="gw-piano-dark.svg" alt="GW Piano" height="64" style="height:64px;width:auto"></a>
   <a href="./" style="font-weight:600">← Back to GW Piano</a>
-  <span class="eyebrow">Outreach stand · volunteer FAQ</span>
-  <h1>GW Piano Stand: volunteer FAQ</h1>
-  <p class="lede">Short answers to the questions visitors ask most, and what to do when something on the stand misbehaves. Print it double-sided and keep it on the table. Setting out the stand is in the <a href="stand-day.html">on-the-day pack</a>.</p>
+  <span class="eyebrow">Outreach stand · volunteer guide</span>
+  <h1>GW Piano Stand: volunteer guide</h1>
+  <p class="lede">For volunteers showing the stand to visitors: how to get people playing, what the screens show, and answers to the questions visitors ask. No piano skills are needed. If anything stops working, ask the person running the stall; their setup and troubleshooting steps are in the <a href="stand-day.html">on-the-day pack</a>.</p>
 </header>
 
 <section>
@@ -76,7 +76,57 @@ dd{margin:0;max-width:68ch}
 </section>
 
 <section>
-  <h2>About the sound</h2>
+  <h2>Showing the stand</h2>
+  <p>Volunteers do not need to play the piano. Single key presses are the science, and the touch screen plays the musical parts.</p>
+  <p><b>Getting a visitor started</b></p>
+  <ol>
+    <li>"Press any key." Start in scientific mode: one key gives the chirp that LIGO hears.</li>
+    <li>"Now try one at the far left, then one at the far right." Heavy black holes chirp lower and for longer; light ones chirp short and high.</li>
+    <li>Point at the monitor. The <b>timeseries</b> is the wave they just made. The <b>spectrogram</b> shows the frequency sweeping up as the black holes spiral together. On the <b>histogram</b>, the coloured line marks their key's mass, and the blue bars are the real black holes found by LIGO, Virgo and KAGRA.</li>
+    <li>"Which key matches the most common real black holes?" Visitors hunt along the keyboard for the tallest blue bars.</li>
+  </ol>
+  <p><b>For visitors who want music:</b> tap <b>MUSICAL</b> on the touch screen, then <b>Example 1–4</b>. The tune plays by itself, and visitors can join in on the keys.</p>
+  <p><b>The showpiece</b></p>
+  <ul>
+    <li><b>▶ Play every detection</b> plays every real detection, oldest first: "That's every black-hole merger we've heard."</li>
+    <li><b>Timeline</b> plays them with their real spacing, squeezed into 30 seconds.</li>
+    <li><b>■ Stop</b> stops everything.</li>
+  </ul>
+  <p><b>The banner</b> shows famous detections and the key each one plays. Visitors can look for those keys on the keyboard, or play the detections from the tiles on the touch screen.</p>
+  <p><b>Between groups</b></p>
+  <ul>
+    <li><b>Reset played notes</b> on the touch screen clears the histogram.</li>
+    <li><b>■ Stop</b> stops anything still playing.</li>
+  </ul>
+  <p><b>Useful lines</b></p>
+  <ul>
+    <li>"You don't need to play piano. Every key is an experiment."</li>
+    <li>"Real gravitational waves from these black holes are in the audio band, so we can turn them straight into sound."</li>
+    <li>"You'd have to be a few times farther out than Pluto from the collision to hear it with your own ears. LIGO hears it from over a billion light-years away." For a merger like GW150914, your eardrum needs a stretch of about 10<sup>−9</sup> across the ear, which the wave reaches a few hundred times the Earth–Sun distance from the merger.</li>
+    <li>"To play what the LISA space mission will hear, you'd need a piano about 2 metres longer, and you'd wait several minutes for each wave to go by." Each key's pitch is the merger frequency of two equal-mass black holes, so each octave down doubles the mass; LISA's most sensitive band, around 3&nbsp;mHz, is about 13 octaves below the lowest A, or black holes of a few million solar masses each.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>What the screens show</h2>
+  <h3>Larger screen: timeseries, spectrogram and histogram</h3>
+  <img src="stand-screen-waveform.png" alt="Live screen: scrolling strain timeseries, spectrogram showing each chirp sweeping up in frequency, and the LVK mass histogram with a coloured line for each key" style="width:100%;border-radius:10px">
+  <p>The top strip is a live timeseries of the sound being played, scrolling from right to left over the last 4.5 seconds, with each note labelled by its mass and mode. Underneath, a spectrogram on the same time axis shows each chirp sweeping up in frequency. Musical-mode notes then hold a flat line at the note's pitch. The bottom panel is the catalogue histogram from the website, with a coloured line for each key at its mass. Played notes since the last reset show as pink striped bars, and the key currently sounding is highlighted. Both histograms are drawn as proportions, so the blue catalogue keeps its shape however many notes are played.</p>
+  <h3>Touch screen: controls</h3>
+  <img src="stand-screen-touch.png" alt="Touch screen: Scientific and Musical mode switch, eight notable detection tiles each with its chirp, four example tunes, Play every detection, Timeline, Stop and Reset played notes" style="width:100%;border-radius:10px">
+  <p>The touch screen has large targets for small hands:</p>
+  <ul>
+    <li><b>Scientific / Musical</b> switches the sound mode. If the keyboard has a pad set up as a mode switch, it switches mode too, and both stay in sync.</li>
+    <li><b>Example 1–4</b> play a tune by themselves.</li>
+    <li><b>Notable detections</b>: eight tiles, each showing its event's chirp, play landmark events such as the first detection and the two neutron stars.</li>
+    <li><b>Play every detection</b> plays every LVK detection, oldest first; <b>Timeline</b> plays them with their real spacing, squeezed into 30 seconds.</li>
+    <li><b>Stop</b> stops everything, and <b>Reset played notes</b> clears the histogram between groups.</li>
+  </ul>
+
+</section>
+
+<section>
+  <h2>Visitor questions: the sound</h2>
   <dl>
     <dt>What am I hearing?</dt>
     <dd>The gravitational wave from two equal black holes merging, played straight through the speakers. Each sound is computed with a model of the waves that LIGO, Virgo and KAGRA use to find real signals. Nothing is sped up or pitch-shifted: for black holes of this size the waves really are at audio frequencies.</dd>
@@ -98,7 +148,7 @@ dd{margin:0;max-width:68ch}
 </section>
 
 <section>
-  <h2>About the screens</h2>
+  <h2>Visitor questions: the screens</h2>
   <dl>
     <dt>What is on the big screen?</dt>
     <dd>Top: the wave you just played, scrolling past, labelled with its mass. Middle: a spectrogram, where each chirp shows as a line sweeping up in pitch. Bottom: the mass histogram.</dd>
@@ -116,7 +166,7 @@ dd{margin:0;max-width:68ch}
 </section>
 
 <section>
-  <h2>About the detectors</h2>
+  <h2>Visitor questions: the detectors</h2>
   <dl>
     <dt>How do we detect them?</dt>
     <dd>With laser interferometers: L-shaped detectors with arms several kilometres long. A passing wave stretches one arm and squeezes the other by less than a thousandth of the width of a proton.</dd>
@@ -130,25 +180,12 @@ dd{margin:0;max-width:68ch}
 </section>
 
 <section>
-  <h2>When something goes wrong</h2>
-  <dl>
-    <dt>Keys do nothing</dt>
-    <dd>Check the keyboard is switched on and its USB cable is in the Pi. Tap <b>■ Stop</b> on the touch screen. If the keyboard's octave buttons were pressed, switch the keyboard off and on to return it to the middle octave.</dd>
-    <dt>Some keys at one end are silent</dt>
-    <dd>Someone pressed the keyboard's octave buttons. Switch the keyboard off and on.</dd>
-    <dt>No sound</dt>
-    <dd>Check the speakers are switched on, plugged into power and into the small USB audio adapter, and that their volume knob is up.</dd>
-    <dt>The touch screen buttons are grey</dt>
-    <dd>The big screen is still loading. Wait 30 seconds.</dd>
-    <dt>A screen shows a browser frame, or something freezes</dt>
-    <dd>Unplug the keyboard and the USB audio adapter from the Pi, then unplug the Pi's power, wait five seconds, and plug it back in. It restarts by itself in about 30 seconds; plug the keyboard and adapter back in once both screens are up.</dd>
-    <dt>The Pi does not start after a restart</dt>
-    <dd>Unplug the keyboard and the USB audio adapter from the Pi, then unplug and replug the Pi's power. Once both screens are up, plug the keyboard and adapter back in. The on-the-day pack explains why.</dd>
-    <dt>It is too loud, or a neighbour complains</dt>
-    <dd>Turn the speaker knobs down, and point the speakers at the player rather than out into the room.</dd>
-    <dt>The histogram is full of pink from the last group</dt>
-    <dd>Tap <b>Reset played notes</b> on the touch screen.</dd>
-  </dl>
+  <h2>If something isn't working</h2>
+  <ul>
+    <li><b>A sound won't stop, or the touch screen seems stuck:</b> tap <b>■ Stop</b>.</li>
+    <li><b>The histogram is full of the last group's notes:</b> tap <b>Reset played notes</b>.</li>
+    <li><b>Anything else</b> (no sound, keys doing nothing, a blank or frozen screen, a complaint about the volume): ask the person running the stall. Please don't unplug or restart anything yourself.</li>
+  </ul>
 </section>
 </main>
 

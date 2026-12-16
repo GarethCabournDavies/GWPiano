@@ -74,9 +74,14 @@ TRACK_VIEW = {"GW170817": (10.0, 32)}
 # Detections whose track does not stand out from the noise in the data graph, labelled as such on the card.
 FAINT = {"GW200115_042309", "GW230529_181500"}
 AFTER = 0.05
+# Detections with a clearly measured higher harmonic, as a multiple of the main frequency: in the inspiral the
+# (3,3) harmonic runs at three times the orbital frequency, 1.5 times the main (2,2) wave. These cards add its
+# track and its note.
+HARMONICS = {"GW190412": 1.5}
 # Detector shown for each landmark: the clearer LIGO site, never Livingston for GW170817 (glitch).
 DETECTOR = {"GW150914": "H1", "GW170817": "H1", "GW170814": "L1", "GW231123_135430": "L1", "GW190814": "L1",
-            "GW200115_042309": "L1", "GW230529_181500": "L1", "GW250114_082203": "L1"}
+            "GW200115_042309": "L1", "GW230529_181500": "L1", "GW250114_082203": "L1",
+            "GW190412": "L1"}
 # Matched-filter SNR above which the merger time is taken from the data.
 MIN_ALIGN_SNR = 7
 # Colour range of whitened energy (in units of the noise) for the detector maps.
@@ -131,16 +136,17 @@ def duration_label(seconds):
     return f"{seconds:.0f} s" if seconds < 120 else f"{seconds / 60:.1f} minutes"
 
 
-def draw_keyboard(ax, midi):
-    """88-key strip with the event's key highlighted (or an arrow beyond the top)."""
+def draw_keyboard(ax, midi, extra=()):
+    """88-key strip with the event's key, and any `extra` keys, highlighted (or an arrow beyond the top)."""
+    lit = {midi, *extra}
     whites = [m for m in range(21, 109) if NAMES[m % 12][-1] != "#"]
     pos = {m: i for i, m in enumerate(whites)}
     for m, i in pos.items():
-        fc = C["accent-text"] if m == midi else C["key-white"]
+        fc = C["accent-text"] if m in lit else C["key-white"]
         ax.add_patch(Rectangle((i, 0), 1, 1, fc=fc, ec=C["line"], lw=0.4))
     for m in range(21, 109):
         if NAMES[m % 12][-1] == "#":
-            fc = C["accent-text"] if m == midi else C["key-black"]
+            fc = C["accent-text"] if m in lit else C["key-black"]
             ax.add_patch(Rectangle((pos[m - 1] + 0.65, 0.38), 0.7, 0.62, fc=fc, ec="none"))
     for c in range(24, 109, 12):
         ax.text(pos[c] + 0.5, -0.15, note_label(c), ha="center", va="top", fontsize=4.5, color=C["muted"])
@@ -213,7 +219,7 @@ def draw_detector(ax, event, detector, f_range, window=WINDOW, q=8):
         ax.text(0.05, 0.92, "too faint to see by eye", transform=ax.transAxes, ha="left", va="top",
                 fontsize=9, family=[NOTE_FONT, "DejaVu Sans"], weight="bold", color=C["black"], rotation=2,
                 bbox=dict(boxstyle="square,pad=0.25", fc=C["highlight"], ec="none"))
-    ax.set_title(f"As {DETECTORS[detector]} saw it", fontsize=9, loc="left", color=C["text"], family=HEAD)
+    ax.set_title(f"Real data: {DETECTORS[detector]}", fontsize=9, loc="left", color=C["text"], family=HEAD)
 
 
 def print_sheet():
@@ -256,6 +262,9 @@ def card(pdf, mark, event, detector, bleed=False):
     t_f, f, amp = t_f[::step], f[::step], amp[::step]
     duration = lalsim.SimIMRPhenomDChirpTime(m1 * lal.MSUN_SI, m2 * lal.MSUN_SI, 0, 0, F_BAND)
     on_piano = 21 <= midi <= 108
+    harmonic = HARMONICS.get(event["name"])
+    # The higher harmonic's own nearest key, a fixed interval above the main note (a fifth for 1.5).
+    midi_h = round(69 + 12 * np.log2(harmonic * f_note_peak / 440)) if harmonic else None
 
     sheet, fig = print_sheet() if bleed else (plt.figure(figsize=A5),) * 2
     fig.patch.set_facecolor(C["bg"])
@@ -277,8 +286,9 @@ def card(pdf, mark, event, detector, bleed=False):
     # Two rows of two: what merged and for how long, then what it sounds like.
     facts = [("Masses", f"{m1:g} + {m2:g} M$_\\odot$"),
              ("Duration", duration_label(duration)),
-             ("Note frequency", f"{note_frequency(midi):.0f} Hz"),
-             ("Piano note", note_label(midi))]
+             ("Note frequency", f"{note_frequency(midi):.0f} Hz"
+              + (f" + {note_frequency(midi_h):.0f} Hz" if harmonic else "")),
+             ("Piano note", note_label(midi) + (f" + {note_label(midi_h)}" if harmonic else ""))]
     for i, (k, v) in enumerate(facts):
         x = 0.07 + (i % 2) * 0.45
         y = 0.678 - (i // 2) * 0.046
@@ -296,19 +306,27 @@ def card(pdf, mark, event, detector, bleed=False):
     ax_t.plot(t, h, color=C["signal"], lw=0.6)
     ax_t.set_ylabel("Strain", fontsize=8, color=C["muted"])
     ax_t.set_yticks([])
-    ax_t.set_title("The chirp as a wave", fontsize=10, loc="left", color=C["text"], family=HEAD)
+    ax_t.set_title("The wave over time", fontsize=10, loc="left", color=C["text"], family=HEAD)
 
     # Model track and detector data side by side, on the same time and frequency axes.
     ax_f = fig.add_axes([0.13, 0.2, 0.37, 0.19])
     track = LinearSegmentedColormap.from_list("track", [DARK["catalog"], C["accent"], C["brand-purple"]])
     ax_f.scatter(t_f, f, c=amp, cmap=track, s=1.5, lw=0, vmin=0, vmax=1, rasterized=True)
+    if harmonic:
+        # The fainter higher harmonic runs above the main track at a fixed ratio during the inspiral.
+        ax_f.scatter(t_f, f * harmonic, c=amp, cmap=track, s=1, lw=0, vmin=0, vmax=1, alpha=0.45, rasterized=True)
+        ax_f.axhline(note_frequency(midi_h), color=C["catalog"], ls=":", lw=0.8)
+        ax_f.text(-span, note_frequency(midi_h) * 1.1, f" {note_label(midi_h)} (higher harmonic)",
+                  color=C["catalog"], fontsize=7, va="bottom")
+        logging.debug("card %s: harmonic x%g at %s", event["name"], harmonic, note_label(midi_h))
     ax_f.set_yscale("log")
     ax_f.set_ylim(F_LOWER, F_TOP_HIGH if event["name"] == "GW170817" else F_TOP)
     top = ax_f.get_ylim()[1]
     if f_note_peak < top:
         ax_f.axhline(f_note_peak, color=C["catalog"], ls="--", lw=0.8)
         # Label above the line, or below it when the line is near the top of the axis.
-        above = f_note_peak * 1.6 < top
+        # A higher-harmonic label sits just above, so the main note's label then goes below its line.
+        above = f_note_peak * 1.6 < top and not harmonic
         ax_f.text(-span, f_note_peak * (1.1 if above else 1 / 1.1), f" {note_label(midi)}",
                   color=C["catalog"], fontsize=7, va="bottom" if above else "top")
     else:
@@ -333,11 +351,12 @@ def card(pdf, mark, event, detector, bleed=False):
                       arrowprops=dict(arrowstyle="-|>", color=C["muted"], lw=0.8))
     plt.setp(ax_t.get_xticklabels(), visible=False)
 
-    draw_keyboard(fig.add_axes([0.07, 0.085, 0.86, 0.04]), midi)
+    draw_keyboard(fig.add_axes([0.07, 0.085, 0.86, 0.04]), midi, [midi_h] if harmonic else [])
     fig.text(0.07, 0.022,
              "Model chirp (IMRPhenomD, no spin); duration counted from 20 Hz, where the detectors become sensitive.\n"
-             "The piano note is the nearest key to the merger frequency.\n"
-             "Data: LIGO Scientific Collaboration, Virgo Collaboration and KAGRA, via GWOSC (gwosc.org).",
+             "The piano note is the nearest key to the merger frequency"
+             + (f"; the higher harmonic runs at {harmonic:g} times the main frequency.\n" if harmonic else ".\n")
+             + "Data: LIGO Scientific Collaboration, Virgo Collaboration and KAGRA, via GWOSC (gwosc.org).",
              fontsize=5.5, color=C["muted"], ha="left", linespacing=1.4)
     pdf.savefig(sheet, facecolor=sheet.patch.get_facecolor())
     plt.close(sheet)

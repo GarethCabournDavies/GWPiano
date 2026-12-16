@@ -89,6 +89,16 @@ Project code: **GPL-3.0-or-later**, see LICENSE. LALSuite is GPL-2.0-or-later an
 
 The website, fact cards and poster do not include the University of Portsmouth logo.
 
+### Local wording
+
+The notable detections share neutral wording in `src/gw_piano/web/landmarks.mjs`. `src/gw_piano/web/landmark-local.mjs` replaces it for one site: here, it tells the GW230529 story as "Picked out by Portsmouth". The website, touch screen, fact cards and banner all read it. To run GW Piano elsewhere, replace that file's entries with your own, or empty the list for the shared wording:
+
+```js
+export const localLandmarks = [];
+```
+
+Then rebuild the site, the fact cards (`scripts/fact_cards.py`) and the banner (`poster/build_pdfs.sh`).
+
 GW Piano uses a transparent SVG adaptation of concept A: an accelerating chirp flowing into piano keys, with Portsmouth-blue strokes, light-blue piano-key accents, Portsmouth-blue “GW”, and white “PIANO” for the dark theme. The asset is `src/gw_piano/web/gw-piano-dark.svg`.
 
 The header links to Whoop! and loads its logo directly from the Whoop! site (`https://icg-gravwaves.github.io/whoop/assets/whoop.svg`), so the logo stays in step with that project.

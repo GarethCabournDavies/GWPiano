@@ -23,11 +23,6 @@
   <g id="blk" fill="#1d1f27"><rect x="222" y="618" width="10" height="26"/><rect x="240" y="618" width="10" height="26"/><rect x="276" y="618" width="10" height="26"/><rect x="294" y="618" width="10" height="26"/><rect x="312" y="618" width="10" height="26"/></g>
   <use href="#blk" x="126"/><use href="#blk" x="252"/><use href="#blk" x="378"/>
 
-  <!-- headphones on a hook on the X-stand -->
-  <path d="M620 700 v40" stroke="#3a3f4f" stroke-width="5"/>
-  <path d="M595 780 a25 28 0 0 1 50 0" fill="none" stroke="#2a2d38" stroke-width="7"/>
-  <rect x="586" y="772" width="16" height="26" rx="6" fill="#2a2d38"/><rect x="638" y="772" width="16" height="26" rx="6" fill="#2a2d38"/>
-
   <!-- side table -->
   <rect x="780" y="660" width="620" height="18" rx="3" fill="#8a6a4a"/>
   <path d="M800 678 V880 M1380 678 V880" stroke="#6e5238" stroke-width="12" stroke-linecap="round"/>
@@ -36,7 +31,7 @@
   <rect x="1135" y="642" width="120" height="12" rx="4" fill="#2a2d38"/>
   <rect x="1185" y="598" width="20" height="48" fill="#2a2d38"/>
   <rect x="1055" y="404" width="280" height="196" rx="10" fill="#111"/>
-  <image href="screen-waveform.svg" x="1065" y="414" width="260" height="176" preserveAspectRatio="none"/>
+  <image href="screen-waveform.png" x="1065" y="414" width="260" height="176" preserveAspectRatio="none"/>
   <g>
     <rect x="995" y="584" width="52" height="76" rx="9" fill="#2a2d38"/>
     <circle cx="1021" cy="602" r="8" fill="#15171e" stroke="#4a4f60" stroke-width="3"/>
@@ -52,7 +47,7 @@
   <g transform="rotate(-12 900 560)">
     <rect x="812" y="522" width="176" height="112" rx="8" fill="#5a5f70"/>
     <rect x="820" y="530" width="160" height="96" rx="4" fill="#111"/>
-    <image href="screen-touch.svg" x="824" y="534" width="152" height="88" preserveAspectRatio="none"/>
+    <image href="screen-touch.png" x="824" y="534" width="152" height="88" preserveAspectRatio="none"/>
   </g>
 
   <!-- callouts -->
@@ -67,7 +62,6 @@
     <text x="20" y="720" fill="#5a6078">mode pad (optional)</text>
     <path d="M100 700 L112 646" stroke="#5a6078" stroke-width="2" stroke-dasharray="5 4"/>
     <text x="1195" y="700" text-anchor="middle" fill="#5a6078">speakers either side of the monitor</text>
-    <text x="662" y="800" fill="#5a6078">headphones</text>
     <text x="420" y="950" text-anchor="middle" fill="#5a6078">49-key MIDI keyboard on an X-stand</text>
     <text x="1090" y="950" text-anchor="middle" fill="#5a6078">table beside it · one extension lead</text>
   </g>

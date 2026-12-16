@@ -1,10 +1,12 @@
 import {catalogPlan, chirpMass, equivalentMass} from './catalog-audio.mjs';
+import {localLandmarks} from './landmark-local.mjs';
 
 export {chirpMass, equivalentMass};
 
 /** Notable detections shown below the instrument, with the reason each one matters.
- * `name` matches the catalog event; `label`, when given, is the shorter public name to display. */
-export const landmarks = [
+ * `name` matches the catalog event; `label`, when given, is the shorter public name to display.
+ * This is the shared set; landmark-local.mjs can reword or swap entries for one site. */
+const sharedLandmarks = [
   {name: 'GW150914', title: 'The dawn of gravitational-wave astronomy',
     text: 'The first gravitational wave ever measured: two black holes, each about 30 times the mass of the Sun. It opened a new way to study the Universe and led to the 2017 Nobel Prize in Physics.'},
   {name: 'GW170817', title: 'Heard in gravity, seen in light',
@@ -19,9 +21,17 @@ export const landmarks = [
     text: 'One of the first confident detections of a black hole swallowing a neutron star.'},
   {name: 'GW250114_082203', label: 'GW250114', title: 'GW150914\'s louder twin',
     text: 'Almost a twin of GW150914, but far clearer, because the detectors are now much more sensitive. Hearing it so clearly let scientists check Hawking\'s ideas about black holes.'},
-  {name: 'GW230529_181500', label: 'GW230529', title: 'Picked out by Portsmouth',
-    text: 'Seen by just one detector, and found within 15 seconds by the single-detector search in PyCBC Live, developed at the University of Portsmouth. A neutron star merged with a 3.6 solar-mass companion.'},
+  {name: 'GW190412', title: 'A higher harmonic',
+    text: 'The first merger of two clearly unequal black holes, about 28 and 9 times the mass of the Sun. The mismatch made the wave carry a fainter, higher harmonic a fifth above its main note, like the overtones of a musical instrument.'},
 ];
+
+/** Shared landmarks with landmark-local.mjs applied: an entry with `replaces` takes that landmark's place,
+ * and any other entry rewords the landmark with the same `name`. */
+export const landmarks = sharedLandmarks.map(mark => {
+  const swap = localLandmarks.find(local => local.replaces === mark.name);
+  if (swap) { const {replaces, ...entry} = swap; return entry; }
+  return {...mark, ...localLandmarks.find(local => !local.replaces && local.name === mark.name)};
+});
 
 /** Pair each landmark with the nearest piano note to its merger frequency (see catalogPlan). */
 export function landmarkNotes(events, notes) {
