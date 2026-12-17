@@ -75,7 +75,7 @@ class InstrumentTests(unittest.TestCase):
                     for key in ('sample', 'musical_sample'):
                         with wave.open(str(output / event[key])) as wav:
                             self.assertEqual((wav.getnchannels(), wav.getframerate()), (1, 44100))
-            for page in ('kiosk-live.html', 'kiosk-controls.html', 'kiosk.mjs', 'stand.html', 'stand-day.html', 'stand-faq.html'):
+            for page in ('kiosk-live.html', 'kiosk-controls.html', 'kiosk.mjs', 'live-scope.mjs', 'stand.html', 'stand-day.html', 'stand-faq.html'):
                 self.assertTrue((output / page).is_file(), page)
             self.assertNotIn('£', (output / 'stand.html').read_text())
             self.assertNotIn('£', (output / 'stand-day.html').read_text())

@@ -132,3 +132,4 @@ section>div>h2,.toolbar h2,.landmark h3{transform:rotate(-2deg);transform-origin
 }
 /* Computer-key labels and hints appear only while shortcuts are enabled. */
 .instrument:not(.shortcuts-on) .key kbd,.instrument:not(.shortcuts-on) .shortcut-only{display:none}
+.live-scope{margin-top:14px}.scope-title{display:flex;justify-content:space-between;gap:12px;margin:10px 0 4px;font-size:13px;letter-spacing:1px;color:var(--muted)}.live-scope canvas{display:block;width:100%;height:110px;background:var(--bg);border:1px solid var(--line)}.instrument.outreach .live-scope{flex-shrink:0;margin-top:4px}.instrument.outreach .scope-title{margin:4px 0 2px;font-size:12px}.instrument.outreach .live-scope canvas{height:clamp(50px,9dvh,110px)}

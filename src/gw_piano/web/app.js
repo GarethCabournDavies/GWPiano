@@ -5,6 +5,7 @@ import {catalogPlan, scheduleCatalog, activeNotes} from './catalog-audio.mjs';
 import {tunes, tuneSchedule} from './tunes.mjs';
 import {landmarkNotes} from './landmarks.mjs';
 import {setMassText} from './solar.mjs';
+import {createLiveScope} from './live-scope.mjs';
 
 'use strict';
 const status = document.querySelector('#status');
@@ -153,6 +154,10 @@ function createAudio() {
   const compressor = context.createDynamicsCompressor();
   master.gain.value = 0.3;  // Fixed level; use the computer's volume control.
   master.connect(compressor).connect(context.destination);
+  // Live timeseries and spectrogram of the compressed output, below the histogram.
+  createLiveScope(context, compressor, document.querySelector('#timeseries'), document.querySelector('#spectrogram'))
+    .then(scope => { const frame = now => { requestAnimationFrame(frame); scope.draw(now); }; requestAnimationFrame(frame); })
+    .catch(error => console.debug('GW Piano live scope unavailable', error));
 }
 async function referenceBuffer(note) {
   if (buffers.has(note.midi)) return buffers.get(note.midi);
