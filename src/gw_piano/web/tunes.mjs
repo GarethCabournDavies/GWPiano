@@ -1,21 +1,9 @@
 /** Public-domain example tunes. Each note is [MIDI number, start time in seconds]. */
-// Quaver length in seconds, matching the opening motif's tempo.
-const Q = 0.14;
+// Example 1 quaver length in seconds: 2/4 at crotchet = 160.
+const Q = 60 / 160 / 2;
 
 /** Play every MIDI note in a chord at the same time. */
 const chord = (midis, time) => midis.map(midi => [midi, Math.round(time * 100) / 100]);
-
-/**
- * Quaver rest, three repeated quavers, then a held note, all over one harmony.
- * Each item is [repeated melody note, held melody note, accompaniment]; one cell every 6 quavers.
- */
-function cells(start, motifs) {
-  return motifs.flatMap(([repeat, last, under], i) => {
-    const t = start + i * 6 * Q;
-    return [1, 2, 3].flatMap(k => chord([...under, repeat], t + k * Q))
-      .concat(chord([...under, last], t + 4 * Q));
-  });
-}
 
 /** Example 3: [MIDI, length in beats] melody with a two-note bass on beats 1 and 3. */
 function example3Notes(beat = 0.22) {
@@ -25,10 +13,15 @@ function example3Notes(beat = 0.22) {
     run(A), [[A, 1], [D, 1], [F, 1], [A, 1]],        // phrase 1
     run(G), [[G, 1], [C, 1], [E, 1], [G, 1]],        // phrase 1, a tone lower
     run(A), [[A, 1], [B, 1], [C5, 1], [D5, 1]],      // phrase 1, rising ending
+    [[C5, 1], [A, 1], [G, 1], [E, 1]], [[D, 2], [D, 2]], // closing phrase
+    [[A, 2], [A, 2]], [[A, 1], [D, 1], [F, 1], [A, 1]],  // chorus: two held notes, then the phrase 1 ending
+    [[G, 2], [G, 2]], [[G, 1], [C, 1], [E, 1], [G, 1]],  // the same, a tone lower
+    [[A, 2], [A, 2]], [[A, 1], [B, 1], [C5, 1], [D5, 1]], // rising ending
     [[C5, 1], [A, 1], [G, 1], [E, 1]], [[D, 2], [D, 2]]  // closing phrase
   ];
   const Dm = [50, 57], Cmaj = [48, 55];
-  const bass = [Dm, Dm, Cmaj, Cmaj, Dm, Dm, Cmaj, Dm];
+  const verse = [Dm, Dm, Cmaj, Cmaj, Dm, Dm, Cmaj, Dm];
+  const bass = [...verse, ...verse];
   const out = [];
   bars.forEach((bar, b) => {
     const start = b * 4;
@@ -50,6 +43,9 @@ const riff = bar => [
   [67, bar, 0], [67, bar, 1], [67, bar, 1.5], [67, bar, 1.75],
   [67, bar, 2.25], [67, bar, 2.5], [69, bar, 3], [71, bar, 3.5]
 ];
+
+/** One bar of the Example 4 left hand: two quavers of `root`, then `third` on beat 2½ and `last` on beat 3½. */
+const bass = (bar, root, third, last) => [[root, bar, 0], [root, bar, 0.5], [third, bar, 2.5], [last, bar, 3.5]];
 
 /** Example 5: a 16-quaver F♯ minor riff, three times over. The second and third times (bars 3 and 5)
  * open with an F♯ minor chord struck twice in quick succession in place of the first riff note. */
@@ -79,15 +75,24 @@ export const tunes = [
   {
     id: 'example-1',
     label: 'Example 1',
-    // A simplified keyboard reduction in C minor.
-    // Bars 1–5: the motif in octaves, G G G E♭ … F F F D.
-    // Bars 6–13: G G G E♭ | A♭ A♭ A♭ G | E♭ E♭ E♭ C, then G G G D | A♭ A♭ A♭ G | F F F D.
+    // BBC Ten Pieces intermediate piano arrangement (Andrew J Smith), bars 1–26, transposed
+    // down a tone to C minor. Times are in quavers from the start of bar 1 (4 quavers a bar);
+    // the bass of bars 23–26 is raised an octave to stay on the keyboard, the two
+    // held notes last 6 quavers instead of 2 bars plus a silent bar, and bars 11 and 15 repeat E♭ and F three times like the motif.
     notes: [
-      ...[1, 2, 3].flatMap(k => chord([55, 67], k * Q)), ...chord([51, 63], 4 * Q),
-      ...[13, 14, 15].flatMap(k => chord([53, 65], k * Q)), ...chord([50, 62], 16 * Q),
-      ...cells(22 * Q, [[67, 63, [48, 55]], [68, 67, [53, 60]], [75, 72, [56, 63]]]),
-      ...cells(40 * Q, [[67, 62, [55, 59]], [68, 67, [53, 60]], [77, 74, [55, 59]]])
-    ]
+      [1, [55, 67]], [2, [55, 67]], [3, [55, 67]], [4, [51, 63]],            // G G G E♭
+      [11, [53, 65]], [12, [53, 65]], [13, [53, 65]], [14, [50, 62]],        // F F F D
+      [19, [67]], [20, [67]], [21, [67]],                                    // bars 9–12
+      [22, [60, 63]], [23, [68]], [24, [68]], [25, [68]], [26, [67]],
+      [27, [75]], [28, [75]], [29, [75]], [30, [72]],
+      [35, [67]], [36, [67]], [37, [67]],                                    // bars 13–16
+      [38, [59, 62]], [39, [68]], [40, [68]], [41, [68]], [42, [67]],
+      [43, [77]], [44, [77]], [45, [77]], [46, [74]],
+      [51, [79]], [52, [79]], [53, [77]],                                    // bars 17–21
+      [54, [60, 75]], [58, [59, 74]], [59, [79]], [60, [79]], [61, [77]],
+      [62, [60, 75]], [66, [59, 74]], [67, [79]], [68, [79]], [69, [77]],
+      [70, [48, 75]], [74, [56, 66, 72]], [78, [55, 67, 71, 74]]             // bars 22–26: closing chords
+    ].flatMap(([q, midis]) => chord(midis, q * Q))
   },
   {
     id: 'example-2',
@@ -95,11 +100,11 @@ export const tunes = [
     // 12/8 at 123 dotted crotchets per minute. Lengths are in beats (1/3 = one quaver);
     // eight 4-beat bars, each note following straight on from the last.
     notes: melody(60 / 123, [
-      [71, T], [71, 2 * T], [76, T], [76, 2 * T], [76, T], [76, 5 * T],          // bar 1: B B E E E E
+      [71, T], [71, 2 * T], [76, T], [76, 2 * T], [76, 2 * T], [76, 4 * T],      // bar 1: B B E, then three Es a crotchet apart
       [71, T], [71, 2 * T], [74, T], [74, 2 * T], [69, 5 * T], [74, T],          // bar 2: B B D D A, D pickup
       ...DCB, [74, T],                                                         // bar 3, D pickup
       ...DCB, [69, T],                                                         // bar 4, A pickup
-      [71, 2 * T], [67, T], [76, T], [76, 2 * T], [76, T], [79, 5 * T],          // bar 5: B G E E E G
+      [71, 2 * T], [67, T], [76, 2 * T], [76, 2 * T], [76, 2 * T], [79, 3 * T],  // bar 5: B G, three Es a crotchet apart, G
       [78, T], [74, 2 * T], [74, T], [74, 2 * T], [69, 5 * T], [74, T],          // bar 6: F♯ D D D A, D pickup
       ...DCB, [74, T],                                                         // bar 7, D pickup
       ...DCB.slice(0, -1), [71, 5 * T]                                         // bar 8, longer final B
@@ -108,17 +113,23 @@ export const tunes = [
   {
     id: 'example-3',
     label: 'Example 3',
-    // D Dorian melody over a D minor / C bass.
+    // D Dorian verse, then the chorus, over a D minor / C bass.
     notes: example3Notes()
   },
   {
     id: 'example-4',
     label: 'Example 4',
-    // Piano arrangement in G major, 4/4, four bars: the riff three times, then a
-    // C B A B turnaround. 0.6 s per crotchet (100 bpm).
-    notes: bars(0.6, [
+    // Piano arrangement in G major, 4/4 at 130 bpm. Bars 1–4: the riff three times and a C B A B
+    // turnaround, right hand only. Bars 5–8: the riff over G, G and C, then a riff ending C C B A B,
+    // with the left hand an octave higher than written so it stays on the keyboard.
+    notes: bars(60 / 130, [
       ...riff(0), ...riff(1), ...riff(2),
-      [72, 3, 0], [71, 3, 1], [69, 3, 2], [71, 3, 3]                 // C B A B
+      [72, 3, 0], [71, 3, 1], [69, 3, 2], [71, 3, 3],                 // C B A B
+      ...riff(4), ...bass(4, 55, 60, 59),                             // G: G G … C B
+      ...riff(5), ...bass(5, 55, 60, 59),
+      ...riff(6), ...bass(6, 60, 65, 64),                             // C: C C … F E
+      [67, 7, 0], [67, 7, 1], [67, 7, 1.5], [72, 7, 1.75],            // G G-G-C (rest) C B A B
+      [72, 7, 2.25], [71, 7, 2.5], [69, 7, 3], [71, 7, 3.5], ...bass(7, 60, 60, 60)
     ])
   },
   {
