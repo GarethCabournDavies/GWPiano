@@ -64,13 +64,15 @@ function example5Notes(quaver = 60 / 160 / 2) {
   }));
 }
 
-/** Melody phrases of [MIDI, length in beats]; each phrase starts 6 beats after the previous one. */
-function phrases(beat, list) {
-  return list.flatMap((phrase, p) => {
-    let t = p * 6;
-    return phrase.map(([midi, len]) => { const note = [midi, Math.round(t * beat * 100) / 100]; t += len; return note; });
-  });
+/** A melody of [MIDI, length in beats], each note starting when the previous one ends. */
+function melody(beat, list) {
+  let t = 0;
+  return list.map(([midi, len]) => { const note = [midi, Math.round(t * beat * 100) / 100]; t += len; return note; });
 }
+
+/** Example 2 quaver length in beats, and its repeated D D D D C C C B phrase. */
+const T = 1 / 3;
+const DCB = [[74, T], [74, T], [74, T], [74, T], [72, T], [72, T], [72, T], [71, 4 * T]];
 
 // MIDI: C3=48, G3=55, C4=60, G4=67, C5=72. The keyboard covers C3–C6.
 export const tunes = [
@@ -90,16 +92,17 @@ export const tunes = [
   {
     id: 'example-2',
     label: 'Example 2',
-    // Eight 6-beat phrases at 123 bpm; each phrase starts on a fresh 6-beat line.
-    notes: phrases(60 / 123, [
-      [[71, 1], [71, 1], [76, 1], [76, 0.5], [76, 0.5], [76, 2]],                       // B B E E E E
-      [[71, 1], [71, 1], [74, 1], [74, 0.5], [69, 2]],                                  // B B D D A
-      [[74, .5], [74, .5], [74, .5], [74, .5], [72, .5], [72, .5], [72, .5], [71, 2]],  // D D D D C C C B
-      [[74, .5], [74, .5], [74, .5], [74, .5], [72, .5], [72, .5], [72, .5], [71, 2]],
-      [[69, .5], [71, .5], [67, 1], [64, 1], [64, .5], [67, 2]],                        // A B G E E G
-      [[66, .5], [64, .5], [62, 1], [62, .5], [69, 2]],                                 // F♯ E D D A
-      [[74, .5], [74, .5], [74, .5], [74, .5], [72, .5], [72, .5], [72, .5], [71, 2]],
-      [[74, .5], [74, .5], [74, .5], [74, .5], [72, .5], [72, .5], [72, .5], [71, 2]]
+    // 12/8 at 123 dotted crotchets per minute. Lengths are in beats (1/3 = one quaver);
+    // eight 4-beat bars, each note following straight on from the last.
+    notes: melody(60 / 123, [
+      [71, T], [71, 2 * T], [76, T], [76, 2 * T], [76, T], [76, 5 * T],          // bar 1: B B E E E E
+      [71, T], [71, 2 * T], [74, T], [74, 2 * T], [69, 5 * T], [74, T],          // bar 2: B B D D A, D pickup
+      ...DCB, [74, T],                                                         // bar 3, D pickup
+      ...DCB, [69, T],                                                         // bar 4, A pickup
+      [71, 2 * T], [67, T], [76, T], [76, 2 * T], [76, T], [79, 5 * T],          // bar 5: B G E E E G
+      [78, T], [74, 2 * T], [74, T], [74, 2 * T], [69, 5 * T], [74, T],          // bar 6: F♯ D D D A, D pickup
+      ...DCB, [74, T],                                                         // bar 7, D pickup
+      ...DCB.slice(0, -1), [71, 5 * T]                                         // bar 8, longer final B
     ])
   },
   {
