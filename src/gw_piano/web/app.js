@@ -359,10 +359,10 @@ function drawHistogram() {
     return result;
   };
   // Plot each histogram as a fraction of its own total (equal-width bins, so this is a density),
-  // scaled so the tallest bin of either histogram fills the chart.
+  // each on its own y-axis so its tallest bin fills the chart (the catalogue plot stays fixed).
   const density = counts => { const total = counts.reduce((sum, n) => sum + n, 0) || 1; return counts.map(n => n / total); };
   const a = density(count(observed)), b = density(count(played));
-  const ymax = Math.max(1e-9, ...a, ...b);
+  const amax = Math.max(1e-9, ...a), bmax = Math.max(1e-9, ...b);
   const svg = document.querySelector('#histogram'); svg.replaceChildren();
   const defs = svgElement('defs', {});
   const stripes = svgElement('pattern', {id:'played-stripes', patternUnits:'userSpaceOnUse', width:8, height:8});
@@ -374,10 +374,9 @@ function drawHistogram() {
     const y = 305 - i * 60;
     svg.append(svgElement('line', {x1: 60, x2: 980, y1:y, y2:y, stroke:'var(--line)'}));
   }
-  svg.append(svgElement('text', {x:60,y:48}, 'Fraction of components'));
   for (let i = 0; i < bins; i++) {
     const x = 60 + i * 920 / bins, width = 920 / bins;
-    for (const [values, color, isPlayed] of [[a,'var(--catalog)',false],[b,'var(--played)',true]]) {
+    for (const [values, color, isPlayed, ymax] of [[a,'var(--catalog)',false,amax],[b,'var(--played)',true,bmax]]) {
       const height = values[i] / ymax * 240;
       const bar = svgElement('rect', {x, y:305-height, width, height, class:isPlayed ? 'played-bar' : 'observed-bar', 'data-low':axis.edges[i], 'data-high':axis.edges[i+1], fill:color, stroke:isPlayed ? 'var(--white)' : 'none', 'stroke-width':isPlayed ? 1 : 0});
       bar.append(svgElement('title', {}, `${formatMass(axis.edges[i])}–${formatMass(axis.edges[i+1])} M☉: ${(values[i] * 100).toFixed(1)}% of ${isPlayed ? 'played' : 'catalog'} components`)); svg.append(bar);
