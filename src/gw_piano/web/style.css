@@ -124,7 +124,7 @@ section>div>h2,.toolbar h2,.landmark h3{transform:rotate(-2deg);transform-origin
 /* Full screen on small screens (phones, either way round): keep only the exit and stop buttons,
    the musical mode toggle, the example tunes and the keyboard. */
 @media (max-width:900px),(max-height:500px){
-.instrument.outreach .toolbar>div,.instrument.outreach .play-actions>:not(.examples),.instrument.outreach .notable-row,.instrument.outreach .keyboard-options>:not(:first-child),.instrument.outreach .rotate-hint,.instrument.outreach .hint,.instrument.outreach .population{display:none!important}
+.instrument.outreach .toolbar>div,.instrument.outreach .play-actions>:not(.examples):not(#play-events):not(#pause-events),.instrument.outreach .notable-row,.instrument.outreach .keyboard-options>:not(:first-child),.instrument.outreach .rotate-hint,.instrument.outreach .hint,.instrument.outreach .population{display:none!important}
 .instrument.outreach{padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
 .instrument.outreach .toolbar,.instrument.outreach .play-actions,.instrument.outreach .keyboard-options{margin:0 0 6px;gap:6px}
 .instrument.outreach .toolbar button,.instrument.outreach .examples button{min-height:36px;padding:6px 10px}
