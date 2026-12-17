@@ -358,8 +358,11 @@ function drawHistogram() {
     for (const value of values) if (value <= 150) result[axis.index(value)]++;
     return result;
   };
-  const a = count(observed), b = count(played);
-  const ymax = Math.max(20, Math.ceil(Math.max(...a, ...b) / 20) * 20);
+  // Plot each histogram as a fraction of its own total (equal-width bins, so this is a density),
+  // scaled so the tallest bin of either histogram fills the chart.
+  const density = counts => { const total = counts.reduce((sum, n) => sum + n, 0) || 1; return counts.map(n => n / total); };
+  const a = density(count(observed)), b = density(count(played));
+  const ymax = Math.max(1e-9, ...a, ...b);
   const svg = document.querySelector('#histogram'); svg.replaceChildren();
   const defs = svgElement('defs', {});
   const stripes = svgElement('pattern', {id:'played-stripes', patternUnits:'userSpaceOnUse', width:8, height:8});
@@ -370,15 +373,14 @@ function drawHistogram() {
   for (let i = 0; i <= 4; i++) {
     const y = 305 - i * 60;
     svg.append(svgElement('line', {x1: 60, x2: 980, y1:y, y2:y, stroke:'var(--line)'}));
-    svg.append(svgElement('text', {x: 48, y:y+4, 'text-anchor':'end'}, `${ymax*i/4}`));
   }
-  svg.append(svgElement('text', {x:60,y:48}, 'Component count'));
+  svg.append(svgElement('text', {x:60,y:48}, 'Fraction of components'));
   for (let i = 0; i < bins; i++) {
     const x = 60 + i * 920 / bins, width = 920 / bins;
     for (const [values, color, isPlayed] of [[a,'var(--catalog)',false],[b,'var(--played)',true]]) {
       const height = values[i] / ymax * 240;
       const bar = svgElement('rect', {x, y:305-height, width, height, class:isPlayed ? 'played-bar' : 'observed-bar', 'data-low':axis.edges[i], 'data-high':axis.edges[i+1], fill:color, stroke:isPlayed ? 'var(--white)' : 'none', 'stroke-width':isPlayed ? 1 : 0});
-      bar.append(svgElement('title', {}, `${formatMass(axis.edges[i])}–${formatMass(axis.edges[i+1])} M☉: ${values[i]} components`)); svg.append(bar);
+      bar.append(svgElement('title', {}, `${formatMass(axis.edges[i])}–${formatMass(axis.edges[i+1])} M☉: ${(values[i] * 100).toFixed(1)}% of ${isPlayed ? 'played' : 'catalog'} components`)); svg.append(bar);
     }
     if (i % tickStride === 0) svg.append(svgElement('text', {x, y:329, 'text-anchor':'middle'}, axis.edges[i]));
   }
@@ -416,8 +418,7 @@ function drawHistogram() {
   }
   svg.append(labelLayer);
   const axisLabel = svgElement('text', {x:520,y:360,'text-anchor':'middle'}); setMassText(axisLabel, 'Component mass / M☉'); svg.append(axisLabel);
-  const activity = [playedNotes ? `${playedNotes} notes` : '', playedEvents ? `${playedEvents} catalog events` : ''].filter(Boolean).join(' + ') || '0 notes';
-  setMassText(document.querySelector('#chart-status'), `${observed.length} catalog components · ${activity} played / ${played.length} played components${overflow ? ` · ${overflow} above 150 M☉ (off chart)` : ""}`);
+  setMassText(document.querySelector('#chart-status'), overflow ? `${overflow} played components above 150 M☉ (off chart)` : '');
   // The redraw replaces every bar, so mark the bins that are still sounding again
   updateSoundingBars();
 }
@@ -728,3 +729,9 @@ document.addEventListener('fullscreenchange', () => {
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && outreachMode) exitOutreach();
 });
+
+// Computer-key labels and shortcut hints show only while shortcuts are enabled.
+const shortcutsToggle = document.querySelector('#shortcuts');
+const showShortcuts = () => document.querySelector('#instrument').classList.toggle('shortcuts-on', shortcutsToggle.checked);
+shortcutsToggle.addEventListener('change', showShortcuts);
+showShortcuts();

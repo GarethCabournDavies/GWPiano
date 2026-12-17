@@ -121,3 +121,14 @@ section>div>h2,.toolbar h2,.landmark h3{transform:rotate(-2deg);transform-origin
 /* Narrow portrait screens show only part of the keyboard, so suggest landscape */
 .rotate-hint{display:none}
 @media (orientation:portrait) and (max-width:600px){.keyboard .key span,.keyboard .key kbd{display:none}.rotate-hint{display:block;margin:0 0 8px;padding:6px 10px;border-radius:4px;background:var(--highlight-pink);color:var(--white);font-size:14px;text-align:center}}
+/* Full screen on small screens (phones, either way round): keep only the exit and stop buttons,
+   the musical mode toggle, the example tunes and the keyboard. */
+@media (max-width:900px),(max-height:500px){
+.instrument.outreach .toolbar>div,.instrument.outreach .play-actions>:not(.examples),.instrument.outreach .notable-row,.instrument.outreach .keyboard-options>:not(:first-child),.instrument.outreach .rotate-hint,.instrument.outreach .hint,.instrument.outreach .population{display:none!important}
+.instrument.outreach{padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+.instrument.outreach .toolbar,.instrument.outreach .play-actions,.instrument.outreach .keyboard-options{margin:0 0 6px;gap:6px}
+.instrument.outreach .toolbar button,.instrument.outreach .examples button{min-height:36px;padding:6px 10px}
+.instrument.outreach .key kbd{display:none}
+}
+/* Computer-key labels and hints appear only while shortcuts are enabled. */
+.instrument:not(.shortcuts-on) .key kbd,.instrument:not(.shortcuts-on) .shortcut-only{display:none}
