@@ -67,9 +67,9 @@ function melody(beat, list) {
   return list.map(([midi, len]) => { const note = [midi, Math.round(t * beat * 100) / 100]; t += len; return note; });
 }
 
-/** Example 2 quaver length in beats, and its repeated D D D D C C C B phrase. */
+/** Example 2 quaver length in beats, and its repeated D D D D C C B phrase, with a short gap before the B. */
 const T = 1 / 3;
-const DCB = [[74, T], [74, T], [74, T], [74, T], [72, T], [72, T], [72, T], [71, 4 * T]];
+const DCB = [[74, T], [74, T], [74, T], [74, T], [72, T], [72, 1.5 * T], [71, 4.5 * T]];
 
 // MIDI: C3=48, G3=55, C4=60, G4=67, C5=72. The keyboard covers C3–C6.
 export const tunes = [
@@ -108,7 +108,7 @@ export const tunes = [
       [71, 2 * T], [67, T], [76, 2 * T], [76, 2 * T], [76, 2 * T], [79, 3 * T],  // bar 5: B G, three Es a crotchet apart, G
       [78, T], [74, 2 * T], [74, T], [74, 2 * T], [69, 5 * T], [74, T],          // bar 6: F♯ D D D A, D pickup
       ...DCB, [74, T],                                                         // bar 7, D pickup
-      ...DCB.slice(0, -1), [71, 5 * T]                                         // bar 8, longer final B
+      [74, T], [74, T], [74, T], [74, T], [72, T], [72, 1.5 * T], [71, 5.5 * T]   // bar 8: D D D D C C B, a short gap in "gol-den"
     ])
   },
   {
