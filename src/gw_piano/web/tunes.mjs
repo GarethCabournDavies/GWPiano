@@ -47,15 +47,16 @@ const riff = bar => [
 /** One bar of the Example 4 left hand: two quavers of `root`, then `third` on beat 2½ and `last` on beat 3½. */
 const bass = (bar, root, third, last) => [[root, bar, 0], [root, bar, 0.5], [third, bar, 2.5], [last, bar, 3.5]];
 
-/** Example 5: a 16-quaver F♯ minor riff, three times over. The second and third times (bars 3 and 5)
- * open with an F♯ minor chord struck twice in quick succession in place of the first riff note. */
+/** Example 5: a 16-quaver F♯ minor riff, four times over. The second, third and fourth times (bars 3, 5 and 7)
+ * open with an F♯ minor chord struck on each of the first two quavers, in place of those riff notes. */
 function example5Notes(quaver = 60 / 160 / 2) {
   const Fs = 54, Fs4 = 66, Gs = 56, As = 58, Cs = 61, A = 57;
   const riff = [Fs, Fs, Fs, Fs, Fs, Fs, Fs, Fs, Fs, Fs4, Fs, Cs, Fs, As, Fs, Gs];
   const at = beats => Math.round(beats * quaver * 100) / 100;
-  return [0, 1, 2].flatMap(r => riff.flatMap((midi, i) => {
+  return [0, 1, 2, 3].flatMap(r => riff.flatMap((midi, i) => {
     const start = r * 16 + i;
-    if (r > 0 && i === 0) return [...chord([Fs, A, Cs, Fs4], at(start)), ...chord([Fs, A, Cs, Fs4], at(start + 0.5))];
+    if (r > 0 && i === 0) return [...chord([Fs, A, Cs, Fs4], at(start)), ...chord([Fs, A, Cs, Fs4], at(start + 1))];
+    if (r > 0 && i === 1) return [];
     return [[midi, at(start)]];
   }));
 }
@@ -135,8 +136,8 @@ export const tunes = [
   {
     id: 'example-5',
     label: 'Example 5',
-    // F♯ minor quaver riff, played three times: eight repeated F♯3s, then
-    // F♯3 F♯4 F♯3 C♯4 F♯3 A♯3 F♯3 G♯3. Bars 3 and 5 open with a double-struck
+    // F♯ minor quaver riff, played four times: eight repeated F♯3s, then
+    // F♯3 F♯4 F♯3 C♯4 F♯3 A♯3 F♯3 G♯3. Bars 3, 5 and 7 open with a double-struck
     // F♯3 A3 C♯4 F♯4 chord. 160 bpm.
     notes: example5Notes()
   }
