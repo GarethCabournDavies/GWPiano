@@ -99,13 +99,14 @@ export const tunes = [
     id: 'example-2',
     label: 'Example 2',
     // 12/8 at 123 dotted crotchets per minute. Lengths are in beats (1/3 = one quaver);
-    // eight 4-beat bars, each note following straight on from the last.
+    // eight bars, each note following straight on from the last. Bars 1 and 5 end two and one
+    // quavers early, since a held note would only leave silence after its short sample.
     notes: melody(60 / 123, [
-      [71, T], [71, 2 * T], [76, T], [76, 2 * T], [76, 2 * T], [76, 4 * T],      // bar 1: B B E, then three Es a crotchet apart
+      [71, T], [71, 2 * T], [76, T], [76, 2 * T], [76, 2 * T], [76, 2 * T],      // bar 1: B B E, then three Es a crotchet apart, the last cut to the sample length
       [71, T], [71, 2 * T], [74, T], [74, 2 * T], [69, 5 * T], [74, T],          // bar 2: B B D D A, D pickup
       ...DCB, [74, T],                                                         // bar 3, D pickup
       ...DCB, [69, T],                                                         // bar 4, A pickup
-      [71, 2 * T], [67, T], [76, 2 * T], [76, 2 * T], [76, 2 * T], [79, 3 * T],  // bar 5: B G, three Es a crotchet apart, G
+      [71, 2 * T], [67, T], [76, 2 * T], [76, 2 * T], [76, 2 * T], [79, 2 * T],  // bar 5: B G, three Es a crotchet apart, G cut to the sample length
       [78, T], [74, 2 * T], [74, T], [74, 2 * T], [69, 5 * T], [74, T],          // bar 6: F♯ D D D A, D pickup
       ...DCB, [74, T],                                                         // bar 7, D pickup
       [74, T], [74, T], [74, T], [74, T], [72, T], [72, 1.5 * T], [71, 5.5 * T]   // bar 8: D D D D C C B, a short gap in "gol-den"
