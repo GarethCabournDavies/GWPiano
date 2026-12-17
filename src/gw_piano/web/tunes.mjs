@@ -1,7 +1,6 @@
 /** Public-domain example tunes. Each note is [MIDI number, start time in seconds]. */
 // Quaver length in seconds, matching the opening motif's tempo.
 const Q = 0.14;
-const B = 0.75;
 
 /** Play every MIDI note in a chord at the same time. */
 const chord = (midis, time) => midis.map(midi => [midi, Math.round(time * 100) / 100]);
@@ -65,6 +64,14 @@ function example5Notes(quaver = 60 / 160 / 2) {
   }));
 }
 
+/** Melody phrases of [MIDI, length in beats]; each phrase starts 6 beats after the previous one. */
+function phrases(beat, list) {
+  return list.flatMap((phrase, p) => {
+    let t = p * 6;
+    return phrase.map(([midi, len]) => { const note = [midi, Math.round(t * beat * 100) / 100]; t += len; return note; });
+  });
+}
+
 // MIDI: C3=48, G3=55, C4=60, G4=67, C5=72. The keyboard covers C3–C6.
 export const tunes = [
   {
@@ -83,22 +90,17 @@ export const tunes = [
   {
     id: 'example-2',
     label: 'Example 2',
-    // Add notes here as [MIDI number, start time in seconds], in time order.
-    // Bass tab to MIDI: open E=28, A=33, D=38, G=43, then add the fret number.
-    // The keyboard spans C3–C6 (48–84), so add 24 (two octaves) to bass notes.
-    // Use chord([midi, midi + 12], time) to double a note in octaves.
-    notes: [
-      [57, 0 * B],
-      [57, 1.5 * B],
-      [59, 1.75 * B],
-      [60, 2 * B],
-      [59, 2.25 * B],
-      [57, 2.5 * B],
-      [55, 2.75 * B],
-      [57, 3 * B],
-      [59, 3.25 * B],
-      [52, 3.75 * B], 
-    ]
+    // Eight 6-beat phrases at 123 bpm; each phrase starts on a fresh 6-beat line.
+    notes: phrases(60 / 123, [
+      [[71, 1], [71, 1], [76, 1], [76, 0.5], [76, 0.5], [76, 2]],                       // B B E E E E
+      [[71, 1], [71, 1], [74, 1], [74, 0.5], [69, 2]],                                  // B B D D A
+      [[74, .5], [74, .5], [74, .5], [74, .5], [72, .5], [72, .5], [72, .5], [71, 2]],  // D D D D C C C B
+      [[74, .5], [74, .5], [74, .5], [74, .5], [72, .5], [72, .5], [72, .5], [71, 2]],
+      [[69, .5], [71, .5], [67, 1], [64, 1], [64, .5], [67, 2]],                        // A B G E E G
+      [[66, .5], [64, .5], [62, 1], [62, .5], [69, 2]],                                 // F♯ E D D A
+      [[74, .5], [74, .5], [74, .5], [74, .5], [72, .5], [72, .5], [72, .5], [71, 2]],
+      [[74, .5], [74, .5], [74, .5], [74, .5], [72, .5], [72, .5], [72, .5], [71, 2]]
+    ])
   },
   {
     id: 'example-3',
